@@ -1,0 +1,24 @@
+body{
+    background-color: lightgreen;
+}
+body {
+  margin: 0;
+}
+body {
+  margin: 0;
+  height: 100vh;
+}
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 100vh;
+}
+h1 {
+  margin-bottom: 20px;
+}
+form {
+  display: flex;
+  gap: 10px;
+}

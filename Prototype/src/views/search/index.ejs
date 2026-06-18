@@ -1,5 +1,22 @@
-<h1><%= title %></h1>
-<form action="/search" method="get">
-  <input type="text" name="q" placeholder="検索ワード">
-  <button>検索</button>
-</form>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %></title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1><%= title %></h1>
+
+    <form action="/search" method="get" class="search-form">
+      <input type="text" name="q" placeholder="検索ワード">
+      <button>検索</button>
+    </form>
+  </div>
+
+</body>
+</html>
