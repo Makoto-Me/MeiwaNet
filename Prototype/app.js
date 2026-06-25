@@ -11,7 +11,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
-  res.render('search/index', { title: '論文検索サイト（仮）' });
+  res.render('search/index', { title: '明附中の論文置き場' });
 });
 
 app.listen(PORT, () => {

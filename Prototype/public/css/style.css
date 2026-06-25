@@ -1,7 +1,12 @@
 h1{
   text-align: center;
-  background-color: linear-gradient(purple,blue,lightblue);
+  font-family: "Hachi Maru Pop", cursive;
+  background: linear-gradient(to right, purple, blue, cyan);
+
+  background-clip: text;
   -webkit-background-clip: text;
+
+  color: transparent;
   -webkit-text-fill-color: transparent;
 
   font-size: 70px;
@@ -31,4 +36,22 @@ button {
   font-size: 22px;
   padding: 10px 20px;
   margin-left: 10px;
+}
+.header{
+  position: fixed;
+  top: 0;
+  height: 56px;
+  width: 100%;
+  box-shadow: 0 0 10px #dddddd;
+  background: white;
+  float: left;
+  line-height: 56px;
+  color: black;
+  margin-left: 15px;
+}
+.header a:hover{
+  background-color: aqua;
+}
+body{
+  background-color: white;
 }
