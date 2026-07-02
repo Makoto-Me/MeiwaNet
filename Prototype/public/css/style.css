@@ -1,6 +1,5 @@
 h1{
   text-align: center;
-  font-family: "Hachi Maru Pop", cursive;
   background: linear-gradient(to right, purple, blue, cyan);
 
   background-clip: text;
@@ -8,9 +7,16 @@ h1{
 
   color: transparent;
   -webkit-text-fill-color: transparent;
+}
 
-  font-size: 70px;
-  font-weight: bold;
+.main {
+    font-size: 80px;
+    font-weight: 900;
+}
+
+.sub {
+    font-size: 35px;
+    font-weight: 600;
 }
 
 
@@ -26,32 +32,48 @@ form {
 
 input {
   border-radius: 10px;
-  font-size: 22px;
-  padding: 10px;
-  width: 300px;
+  font-size: 18px;
+  padding: 10px 20px;
+  width: 60%;
+  max-width: 600px;
 }
-
+input {
+    box-sizing: border-box;
+}
 button {
   border-radius: 10px;
-  font-size: 22px;
+  font-size: 18px;
   padding: 10px 20px;
   margin-left: 10px;
+  box-sizing: border-box;
 }
 .header{
+  font-size: 16px;
   position: fixed;
   top: 0;
-  height: 56px;
+  left: 0;
+  height: 45px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
-  background: white;
+  background: plum;
   float: left;
-  line-height: 56px;
+  line-height: 45px;
   color: black;
-  margin-left: 15px;
+  display: flex;
+  align-items: center;
+  gap: 20px; /* リンク間隔 */
 }
 .header a:hover{
-  background-color: aqua;
+  background-color: purple;
 }
 body{
   background-color: white;
+}
+input:focus {
+    outline: none;
+}
+form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
