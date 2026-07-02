@@ -22,7 +22,7 @@ h1{
 
 button {
   background-color: gray;
-  color: white;
+  color: black;
 }
 
 
@@ -55,7 +55,7 @@ button {
   height: 45px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
-  background: plum;
+  background: whitesmoke;
   float: left;
   line-height: 45px;
   color: black;
@@ -64,7 +64,7 @@ button {
   gap: 20px; /* リンク間隔 */
 }
 .header a:hover{
-  background-color: purple;
+  background-color: blue;
 }
 body{
   background-color: white;
