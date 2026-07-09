@@ -1,6 +1,6 @@
 h1{
   text-align: center;
-  background: linear-gradient(to right, purple, blue, cyan);
+  background: linear-gradient(to right, black, gray);
 
   background-clip: text;
   -webkit-background-clip: text;
@@ -22,7 +22,7 @@ h1{
 
 button {
   background-color: gray;
-  color: black;
+  color: whitesmoke;
 }
 
 
@@ -65,7 +65,7 @@ button {
   gap: 20px; /* リンク間隔 */
 }
 .header a:hover{
-  background-color: cyan;
+  background-color: greenyellow;
 }
 body{
   background-color: white;
@@ -77,4 +77,12 @@ form {
     display: flex;
     justify-content: center;
     align-items: center;
+}
+body {
+  background-color: white;
+
+  background-image:
+    radial-gradient(circle, #4CAF50 12px, transparent 12px);
+
+  background-size: 80px 80px;
 }
