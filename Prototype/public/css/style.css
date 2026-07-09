@@ -1,6 +1,6 @@
 h1{
   text-align: center;
-  background: linear-gradient(to right, black, gray);
+  background: linear-gradient(to right, #000000, #808080);
 
   background-clip: text;
   -webkit-background-clip: text;
@@ -21,8 +21,8 @@ h1{
 
 
 button {
-  background-color: gray;
-  color: whitesmoke;
+  background-color: #808080;
+  color: #f5f5f5;
 }
 
 
@@ -56,19 +56,19 @@ button {
   height: 45px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
-  background: whitesmoke;
+  background: #f5f5f5;
   float: left;
   line-height: 45px;
-  color: black;
+  color: #000000;
   display: flex;
   align-items: center;
   gap: 20px; /* リンク間隔 */
 }
 .header a:hover{
-  background-color: greenyellow;
+  background-color: #adff2f;
 }
 body{
-  background-color: white;
+  background-color: #ffffff;
 }
 input:focus {
     outline: none;
@@ -79,10 +79,10 @@ form {
     align-items: center;
 }
 body {
-  background-color: white;
+  background-color: #ffffff;
 
   background-image:
-    radial-gradient(circle, #4CAF50 12px, transparent 12px);
+    radial-gradient(circle, #3a3a3a 1px, transparent 1px);
 
   background-size: 80px 80px;
 }
