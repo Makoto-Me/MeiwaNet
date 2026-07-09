@@ -1,6 +1,6 @@
 h1{
   text-align: center;
-  background: linear-gradient(to right, black, gray);
+  background: linear-gradient(to right, green,darkcyan,cyan );
 
   background-clip: text;
   -webkit-background-clip: text;
@@ -21,7 +21,7 @@ h1{
 
 
 button {
-  background-color: gray;
+  background-color: blue;
   color: whitesmoke;
 }
 
@@ -56,16 +56,13 @@ button {
   height: 45px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
-  background: whitesmoke;
+  background: darkblue;
   float: left;
   line-height: 45px;
-  color: black;
+  color: white;
   display: flex;
   align-items: center;
   gap: 20px; /* リンク間隔 */
-}
-.header a:hover{
-  background-color: greenyellow;
 }
 body{
   background-color: white;
@@ -78,11 +75,12 @@ form {
     justify-content: center;
     align-items: center;
 }
-body {
-  background-color: white;
 
-  background-image:
-    radial-gradient(circle, #4CAF50 12px, transparent 12px);
+.header a {
+  text-decoration: none; /* 普段は下線なし */
+  color: white;
+}
 
-  background-size: 80px 80px;
+.header a:hover {
+  text-decoration: underline; /* マウスを乗せたら下線 */
 }
