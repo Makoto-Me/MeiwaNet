@@ -2,19 +2,21 @@
 <html lang="ja">
 <meta charset="UTF-8">
 <div class="header">
+<head><link rel="stylesheet"
+   href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" /></head>
 <a href="menu.html">メニュー</a>
 <a href="my library.html">マイライブラリ</a>
 </div>
-  <h1>
-  <span class="main">Meiwa</span>
-  <span class="sub">Research</span>
-  </h1>
+  <h1><%= title %></h1>
 
 </html>
+
   <!-- CSS -->
   <link rel="stylesheet" href="css/style.css">
   <form action="/search" method="get">
-  <input type="text" name="q" placeholder="キーワード">
-  <button>検索</button>
+  <input type="text" name="q" placeholder="論文を検索">
+  <button><span class="material-symbols-outlined">
+search
+</span></button>
 </form>
 <link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
