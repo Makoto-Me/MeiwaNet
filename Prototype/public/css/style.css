@@ -1,8 +1,6 @@
 h1 {
   text-align: center;
-<<<<<<< HEAD
   background: linear-gradient(to right, #000000, #808080);
-=======
 
   background: linear-gradient(
     to right,
@@ -12,7 +10,6 @@ h1 {
     blue 75%,
     red 100%
   );
->>>>>>> ae3195fbab94f70d5fb667e1b5e782f26b611ba6
 
   background-clip: text;
   -webkit-background-clip: text;
@@ -32,13 +29,10 @@ h1 {
 
 
 button {
-<<<<<<< HEAD
   background-color: #808080;
   color: #f5f5f5;
-=======
   background-color: #6e6e6e;
   color: whitesmoke;
->>>>>>> ae3195fbab94f70d5fb667e1b5e782f26b611ba6
 }
 
 
@@ -72,27 +66,21 @@ button {
   height: 45px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
-<<<<<<< HEAD
   background: #f5f5f5;
   float: left;
   line-height: 45px;
   color: #000000;
-=======
   background: white;
   float: left;
   line-height: 45px;
   color: black;
->>>>>>> ae3195fbab94f70d5fb667e1b5e782f26b611ba6
   display: flex;
   align-items: center;
   gap: 20px; /* リンク間隔 */
 }
-<<<<<<< HEAD
 .header a:hover{
   background-color: #adff2f;
 }
-=======
->>>>>>> ae3195fbab94f70d5fb667e1b5e782f26b611ba6
 body{
   background-color: white;
 }
@@ -104,7 +92,6 @@ form {
     justify-content: center;
     align-items: center;
 }
-<<<<<<< HEAD
 body {
   background-color: #ffffff;
 
@@ -113,7 +100,6 @@ body {
 
   background-size: 80px 80px;
 }
-=======
 
 .header a {
   text-decoration: none; /* 普段は下線なし */
@@ -123,4 +109,3 @@ body {
 .header a:hover {
   text-decoration: underline; /* マウスを乗せたら下線 */
 }
->>>>>>> ae3195fbab94f70d5fb667e1b5e782f26b611ba6
