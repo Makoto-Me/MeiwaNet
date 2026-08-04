@@ -11,6 +11,13 @@ exports.findByKeyword = async (keyword) => {
       year: 2025,
       abstract: 'サンプルデータ'
     }
+    ,
+    {
+      title: 'AI入門2',
+      journal: 'テスト',
+      year: 2025,
+      abstract: 'サンプルデータ'
+    }
   ];
 };
 
