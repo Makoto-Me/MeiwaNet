@@ -86,3 +86,6 @@ form {
 .header a:hover {
   text-decoration: underline; /* マウスを乗せたら下線 */
 }
+.aiueo{
+  text-align: center;
+}
