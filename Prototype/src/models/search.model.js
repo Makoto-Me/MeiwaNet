@@ -1,8 +1,10 @@
 const db = require('../config/db');
 
+
+
 // papersテーブルから title または abstract にキーワードを含む論文を検索する
 
-
+/*
 exports.findByKeyword = async (keyword) => {
   return [
     {
@@ -20,7 +22,7 @@ exports.findByKeyword = async (keyword) => {
     }
   ];
 };
-
+*/
 /*
 exports.findByKeyword = async (keyword) => {
   const like = `%${keyword}%`;
