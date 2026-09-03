@@ -1,8 +1,16 @@
-const db = require('../config/db');
+const papers = require('../../data/paper.json');
+
+exports.findByKeyword = async (keyword) => {
+return papers.filter(
+paper =>
+paper.title.includes(keyword) || paper.abstract.includes(keyword));
+};
+
+
 
 // papersテーブルから title または abstract にキーワードを含む論文を検索する
 
-
+/*
 exports.findByKeyword = async (keyword) => {
   return [
     {
@@ -20,20 +28,7 @@ exports.findByKeyword = async (keyword) => {
     }
   ];
 };
-
+*/
 /*
-exports.findByKeyword = async (keyword) => {
-  const like = `%${keyword}%`;
 
-  const [rows] = await db.query(
-    `SELECT id, title, abstract, year, journal
-     FROM papers
-     WHERE title LIKE ? OR abstract LIKE ?
-     ORDER BY year DESC
-     LIMIT 50`,
-    [like, like]
-  );
-
-  return rows;
-};
 */

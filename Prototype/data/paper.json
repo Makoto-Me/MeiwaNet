@@ -1,0 +1,29 @@
+[
+    {
+        "title": "AI入門",
+
+        "journal": "テスト",
+        
+        "year": 2025,
+
+        "abstract": "サンプルデータ",
+
+        "file": "test1.txt"
+
+    },
+
+    {
+
+        "title": "AI入門2",
+
+        "journal": "テスト",
+
+        "year": 2025,
+
+        "abstract": "サンプルデータ",
+
+        "file": "test2.txt"
+
+    }
+
+]
