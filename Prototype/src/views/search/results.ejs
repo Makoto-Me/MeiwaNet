@@ -10,16 +10,20 @@
   <a href="my library.html">マイライブラリ</a>
 </div>
 
-<h1><%= title %></h1>
 
-<form action="/search" method="get">
+
+
+
+  <div class="mama">
+   <p style="text-align:center;">「<%= keyword %>」の検索結果: <%= results.length %>件</p>
+  </div>
+
+  <form action="/search" method="get">
   <input type="text" name="q" placeholder="論文を検索" value="<%= keyword %>">
-  <button>🔍検索</button>
+  <button>検索</button>
 </form>
 
 <div class="results">
-  <p style="text-align:center;">「<%= keyword %>」の検索結果: <%= results.length %>件</p>
-
   <% if (results.length === 0) { %>
     <p style="text-align:center;">該当する論文が見つかりませんでした。</p>
   <% } else { %>
@@ -34,5 +38,7 @@
     </ul>
   <% } %>
 </div>
+
+
 
 </html>
