@@ -1,18 +1,19 @@
 [
     {
+        "id":"1",
+
         "title": "AI入門",
 
         "journal": "テスト",
         
         "year": 2025,
 
-        "abstract": "サンプルデータ",
-
-        "file": "test1.txt"
+        "abstract": "サンプルデータ"
 
     },
 
     {
+        "id":"2",
 
         "title": "AI入門2",
 
@@ -20,9 +21,7 @@
 
         "year": 2025,
 
-        "abstract": "サンプルデータ",
-
-        "file": "test2.txt"
+        "abstract": "サンプルデータ"
 
     }
 

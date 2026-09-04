@@ -1,9 +1,9 @@
-const papers = require('../../data/paper.json');
+const papers = require('../../public/data/paper.json');
 
 exports.findByKeyword = async (keyword) => {
 return papers.filter(
 paper =>
-paper.title.includes(keyword) || paper.abstract.includes(keyword));
+paper.title.includes(keyword) || paper.abstract.includes(keyword) || paper.journal.includes(keyword));
 };
 
 

@@ -10,10 +10,6 @@
   <a href="my library.html">マイライブラリ</a>
 </div>
 
-
-
-
-
   <div class="mama">
    <p style="text-align:center;">「<%= keyword %>」の検索結果: <%= results.length %>件</p>
   </div>
@@ -33,6 +29,7 @@
           <h3 style="margin:0 0 8px 0;"><%= paper.title %></h3>
           <p style="margin:0 0 8px 0; color:#555;"><%= paper.journal %>（<%= paper.year %>年）</p>
           <p style="margin:0;"><%= paper.abstract %></p>
+        <a href="../data/<%= paper.id % paper.id %>.txtファイルを見る</a>
         </li>
       <% }); %>
     </ul>
