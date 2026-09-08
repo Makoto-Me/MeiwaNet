@@ -33,7 +33,7 @@
           <p style="margin:0 0 8px 0; color:#555;"><%= paper.journal %>（<%= paper.year %>年）</p>
           <p style="margin:0;"><%= paper.abstract %></p>
           <% paper.files.forEach(function(file) { %>
-          <a href="/data/<%= paper.id %>/<%= file %>" target="_blank"><%= file %></a><br><% }); %>
+          <a href="/contentdata/<%= paper.id %>/<%= file %>" target="_blank"><%= file %></a><br><% }); %>
 
         </li>
       <% }); %>

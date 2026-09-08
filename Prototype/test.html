@@ -1,12 +1,50 @@
-banana
-banana
-banana
-banana
-banana
-banana
-banana
-banana
-banana
-<header>banana</header>
-<h1>banana</h1>
-byみつき
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>ユーザー登録テスト</title>
+</head>
+<body>
+
+<h1>生徒登録テスト</h1>
+
+<form id="registerForm">
+  <input id="name" placeholder="名前"><br><br>
+  <input id="email" placeholder="メールアドレス"><br><br>
+  <input id="password" type="password" placeholder="パスワード"><br><br>
+  <input id="grade" placeholder="学年"><br><br>
+  <input id="class" placeholder="クラス"><br><br>
+  <input id="student_number" placeholder="出席番号"><br><br>
+
+  <button type="submit">登録</button>
+</form>
+
+<p id="result"></p>
+
+<script>
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const response = await fetch('/users/register', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      name: document.getElementById('name').value,
+      email: document.getElementById('email').value,
+      password: document.getElementById('password').value,
+      grade: document.getElementById('grade').value,
+      class: document.getElementById('class').value,
+      student_number: document.getElementById('student_number').value
+    })
+  });
+
+  const data = await response.json();
+
+  document.getElementById('result').textContent = data.message;
+});
+</script>
+
+</body>
+</html>

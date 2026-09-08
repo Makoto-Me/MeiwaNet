@@ -13,25 +13,33 @@ paper.title.includes(keyword) || paper.abstract.includes(keyword) || paper.journ
 */
 const fs = require('fs');
 const path = require('path');
-const papers = require('../../public/data/paper.json');
+const papers = require('../../public/contentdata/paper.json');
 
 
 exports.findByKeyword = async (keyword) => {
 
-  const searchWord = String(keyword.toLowerCase());
+  const searchWords = String(keyword || '')
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(word => word !== '');
 
-  const results = papers.filter(
-    paper =>
-      paper.title.toLowerCase().includes(searchWord) ||
-      paper.abstract.toLowerCase().includes(searchWord) ||
-      paper.journal.toLowerCase().includes(searchWord)
-  );
+  const results = papers.filter(paper =>{
+    const title = String(paper.title || '').toLowerCase();
+    const abstract = String(paper.abstract || '').toLowerCase();
+    const journal = String(paper.journal || '').toLowerCase();
+
+  return searchWords.every(word =>
+      title.includes(word) ||
+      abstract.includes(word) ||
+      journal.includes(word)
+    );
+  });
 
   results.forEach(paper => {
 
     const folder = path.join(
       __dirname,
-      '../../public/data',
+      '../../public/contentdata',
       paper.id
     );
 
