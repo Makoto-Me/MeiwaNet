@@ -1,8 +1,9 @@
 const userService = require('../services/user.service');
 
-exports.register = (req, res) => {
+exports.register = async (req, res) => {
   try {
-    const user = userService.createUser(req.body);
+
+    const user = await userService.createUser(req.body);
 
     res.status(201).json({
       message: 'アカウント申請が完了しました',
@@ -16,6 +17,7 @@ exports.register = (req, res) => {
     });
 
   } catch (error) {
+
     console.error(error);
 
     res.status(400).json({

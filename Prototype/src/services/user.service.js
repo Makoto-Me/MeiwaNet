@@ -1,58 +1,58 @@
-const fs = require('fs');
-const path = require('path');
 const crypto = require('crypto');
+const bcrypt = require('bcrypt');
 
-const usersFile = path.join(
-  __dirname,
-  '../../public/userdata/users.json'
-);
-
-// ユーザー一覧を取得
-const getUsers = () => {
-  const data = fs.readFileSync(usersFile, 'utf-8');
-  return JSON.parse(data);
-};
-
-// パスワードをハッシュ化
-const hashPassword = (password) => {
-  return crypto
-    .createHash('sha256')
-    .update(password)
-    .digest('hex');
-};
+const db = require('../../database');
 
 // ユーザーを登録
-exports.createUser = (userData) => {
-  const users = getUsers();
+exports.createUser = async (userData) => {
+
+  // メールアドレスを小文字にする
+  const email = userData.email.toLowerCase();
 
   // メールアドレスの重複チェック
-  const exists = users.some(
-    user => user.email.toLowerCase() === userData.email.toLowerCase()
-  );
+  const exists = db.prepare(`
+    SELECT id
+    FROM users
+    WHERE email = ?
+  `).get(email);
 
   if (exists) {
     throw new Error('このメールアドレスはすでに登録されています');
   }
 
-  const user = {
-    id: crypto.randomUUID(),
-    name: userData.name,
-    email: userData.email,
-    password: hashPassword(userData.password),
-    role: 'student',
-    grade: userData.grade,
-    class: userData.class,
-    student_number: userData.student_number,
-    approved: false
-  };
+  // パスワードをハッシュ化
+  const passwordHash = await bcrypt.hash(userData.password, 12);
 
-  users.push(user);
-
-  fs.writeFileSync(
-    usersFile,
-    JSON.stringify(users, null, 2),
-    'utf-8'
+  // ユーザーを登録
+  const result = db.prepare(`
+    INSERT INTO users (
+      name,
+      email,
+      password_hash,
+      role,
+      approved
+    )
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    userData.name,
+    email,
+    passwordHash,
+    'student',
+    0
   );
+
+  // 登録されたユーザーを取得
+  const user = db.prepare(`
+    SELECT
+      id,
+      name,
+      email,
+      role,
+      approved,
+      created_at
+    FROM users
+    WHERE id = ?
+  `).get(result.lastInsertRowid);
 
   return user;
 };
