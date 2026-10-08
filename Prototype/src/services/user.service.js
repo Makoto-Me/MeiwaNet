@@ -4,7 +4,7 @@ const crypto = require('crypto');
 
 const usersFile = path.join(
   __dirname,
-  '../../public/data/users.json'
+  '../../public/userdata/users.json'
 );
 
 // ユーザー一覧を取得
