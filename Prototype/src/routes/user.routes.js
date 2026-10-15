@@ -3,6 +3,8 @@ const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/user.controller');
 
+console.log('user.routes.js を読み込みました');
+
 // 管理者だけを通すチェック
 function requireAdmin(req, res, next) {
   if (!req.session || !req.session.user) {
