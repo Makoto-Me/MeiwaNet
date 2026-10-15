@@ -59,3 +59,56 @@ exports.login = async (req, res) => {
     });
   }
 };
+
+
+
+exports.createTeacher = async (req, res) => {
+  try {
+    const teacher = await userService.createTeacher(req.body);
+
+    res.status(201).json({
+      message: '先生アカウントを作成しました',
+      teacher
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: error.message
+    });
+  }
+};
+
+
+
+/**
+ * 先生向け：承認待ちの生徒一覧画面
+ */
+exports.pendingStudents = (req, res) => {
+  try {
+    const students = userService.getPendingStudents();
+
+    res.render('teacher/applications', {
+      students
+    });
+  } catch (error) {
+    console.error(error);
+    res.status(500).send('申請一覧の取得に失敗しました');
+  }
+};
+
+/**
+ * 先生向け：生徒を承認する
+ */
+exports.approveStudent = (req, res) => {
+  try {
+    const student = userService.approveStudent(req.params.id);
+
+    res.json({
+      message: `${student.name} さんを承認しました`,
+      student
+    });
+  } catch (error) {
+    res.status(400).json({
+      message: error.message
+    });
+  }
+};

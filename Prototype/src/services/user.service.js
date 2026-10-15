@@ -85,3 +85,92 @@ exports.loginUser = async (email, password) => {
 
   return user;
 };
+
+
+//管理者が先生アカウントを作成する
+exports.createTeacher = async (teacherData) => {
+  const name = teacherData.name?.trim();
+  const email = teacherData.email?.trim().toLowerCase();
+  const password = teacherData.password;
+
+  if (!name || !email || !password) {
+    throw new Error('名前、メールアドレス、パスワードを入力してください');
+  }
+
+  if (password.length < 12) {
+    throw new Error('パスワードは12文字以上にしてください');
+  }
+
+  const exists = db.prepare(`
+    SELECT id FROM users WHERE email = ?
+  `).get(email);
+
+  if (exists) {
+    throw new Error('このメールアドレスはすでに登録されています');
+  }
+
+  const passwordHash = await bcrypt.hash(password, 12);
+
+  const result = db.prepare(`
+    INSERT INTO users (
+      name,
+      email,
+      password_hash,
+      role,
+      approved
+    )
+    VALUES (?, ?, ?, 'teacher', 1)
+  `).run(name, email, passwordHash);
+
+  return db.prepare(`
+    SELECT id, name, email, role, approved
+    FROM users
+    WHERE id = ?
+  `).get(result.lastInsertRowid);
+};
+
+
+
+
+/**
+ * 承認待ちの生徒一覧を取得する
+ */
+exports.getPendingStudents = () => {
+  return db.prepare(`
+    SELECT id, name, email, created_at
+    FROM users
+    WHERE role = 'student'
+      AND approved = 0
+    ORDER BY created_at ASC
+  `).all();
+};
+
+/**
+ * 生徒のアカウントを承認する
+ */
+exports.approveStudent = (studentId) => {
+  const id = Number(studentId);
+
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new Error('生徒IDが正しくありません');
+  }
+
+  const result = db.prepare(`
+    UPDATE users
+    SET approved = 1
+    WHERE id = ?
+      AND role = 'student'
+      AND approved = 0
+  `).run(id);
+
+  if (result.changes === 0) {
+    throw new Error('申請が見つからないか、すでに承認されています');
+  }
+
+  return db.prepare(`
+    SELECT id, name, email, role, approved
+    FROM users
+    WHERE id = ?
+  `).get(id);
+};
+
