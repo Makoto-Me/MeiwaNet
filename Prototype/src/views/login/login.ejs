@@ -1,0 +1,26 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ログイン</title>
+</head>
+<body>
+  <h1>ログイン</h1>
+
+  <form action="/api/users/login" method="POST">
+    <div>
+      <label for="email">メールアドレス</label>
+      <input id="email" type="email" name="email" required>
+    </div>
+
+    <div>
+      <label for="password">パスワード</label>
+      <input id="password" type="password" name="password" required>
+    </div>
+
+    <button type="submit">ログイン</button>
+  </form>
+</body>
+</html>

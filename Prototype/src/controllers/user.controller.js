@@ -25,3 +25,37 @@ exports.register = async (req, res) => {
     });
   }
 };
+
+
+//ログイン機能
+
+exports.login = async (req, res) => {
+  try {
+    const { email, password } = req.body;
+
+    if (!email || !password) {
+      return res.status(400).json({
+        message: 'メールアドレスとパスワードを入力してください'
+      });
+    }
+
+    const user = await userService.loginUser(email, password);
+
+    // ログイン状態を保存
+    req.session.user = {
+      id: user.id,
+      name: user.name,
+      email: user.email,
+      role: user.role
+    };
+
+    res.json({
+      message: 'ログインしました',
+      user: req.session.user
+    });
+  } catch (error) {
+    res.status(401).json({
+      message: error.message
+    });
+  }
+};

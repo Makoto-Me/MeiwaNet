@@ -32,7 +32,7 @@ exports.createUser = async (userData) => {
       role,
       approved
     )
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+    VALUES (?, ?, ?, ?, ?)
   `).run(
     userData.name,
     email,
@@ -53,6 +53,35 @@ exports.createUser = async (userData) => {
     FROM users
     WHERE id = ?
   `).get(result.lastInsertRowid);
+
+  return user;
+};
+
+
+//ログイン処理
+
+ // メールアドレスとパスワードでログイン
+exports.loginUser = async (email, password) => {
+  const normalizedEmail = email.trim().toLowerCase();
+
+  const user = db.prepare(`
+    SELECT id, name, email, password_hash, role, approved
+    FROM users
+    WHERE email = ?
+  `).get(normalizedEmail);
+
+  // メールアドレスまたはパスワードが違う
+  if (!user || !(await bcrypt.compare(password, user.password_hash))) {
+    throw new Error('メールアドレスまたはパスワードが違います');
+  }
+
+  // 未承認の生徒はログインできない
+  if (user.role === 'student' && user.approved !== 1) {
+    throw new Error('先生の承認が完了していません');
+  }
+
+  // パスワード情報は返さない
+  delete user.password_hash;
 
   return user;
 };
