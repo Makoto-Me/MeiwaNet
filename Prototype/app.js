@@ -30,6 +30,29 @@ app.use(session({
   }
 }));
 
+
+
+app.use((req, res, next) => {
+  // ログイン・生徒登録画面はログイン前でも利用できる
+  const publicPaths = [
+    '/api/users/login',
+    '/api/users/register'
+  ];
+
+  if (publicPaths.includes(req.path)) {
+    return next();
+  }
+
+  // ログインしていなければログイン画面へ
+  if (!req.session || !req.session.user) {
+    return res.redirect('/api/users/login');
+  }
+
+  next();
+});
+
+
+
 // ルート設定
 app.use('/', searchRoutes);
 app.use('/api/users', userRoutes);
