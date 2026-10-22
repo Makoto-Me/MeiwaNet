@@ -29,22 +29,42 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin: 20px 0;
+      gap: 9px;
+      margin: 10px 0;
     }
 
     .main-menu a {
       display: inline-block;
-      padding: 12px 18px;
-      background: #2457a7;
-      color: white;
+      padding: 10px 15px;
       text-decoration: none;
       border-radius: 8px;
+      color: black;
     }
+    .main-menu a {
+  background: linear-gradient(
+    90deg,
+    red,
+    orange,
+    yellow,
+    green,
+    cyan,
+    blue,
+    violet,
+    red
+  );
+  background-size: 400% 400%;
+  animation: rainbow 5s linear infinite;
+}
 
-    .main-menu a:hover {
-      background: #173d78;
-    }
+@keyframes rainbow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
 
     .search-form {
       display: flex;
@@ -65,6 +85,7 @@
   </style>
 </head>
 
+<body>
 
   <div class="aiueo">
     <h1>
@@ -76,13 +97,17 @@
   </div>
 <div class="header">
   <nav class="main-menu">
-    <!-- <a href="/">論文を検索</a> -->
+=======
+>>>>>>> 875a7012acdd87e5125f14193d0078e905cf1137
     <a href="/api/users/login">ログイン</a>
     <a href="/api/users/register">生徒登録</a>
     <a href="/api/users/teacher/applications">生徒の申請一覧</a>
     <a href="/api/users/admin/teachers">先生アカウント作成</a>
-    <a href="/papers/submit">論文を提出</a>
-    <a href="/papers/applications">論文を承認</a>
+=======
+    <a href="/student/submit">
+    <span class="material-symbols-outlined">add</span>
+    論文提出
+>>>>>>> 875a7012acdd87e5125f14193d0078e905cf1137
   </nav>
 </div>
   <form class="search-form" action="/search" method="get">
@@ -94,4 +119,7 @@ search
 </body>
 
 </html>
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+<span class="material-symbols-outlined">
+add
+</span>
