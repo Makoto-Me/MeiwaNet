@@ -91,7 +91,7 @@ button {
   color: white;
   display: flex;
   align-items: center;
-  gap: 12px; /* リンク間隔 */
+  gap: 0px; /* リンク間隔 */
 }
 
 
