@@ -83,15 +83,15 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  height: 45px;
+  height: 25px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
   float: left;
-  line-height: 45px;
+  line-height: 18px;
   color: white;
   display: flex;
   align-items: center;
-  gap: 20px; /* リンク間隔 */
+  gap: 12px; /* リンク間隔 */
 }
 
 
