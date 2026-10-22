@@ -5,6 +5,7 @@ require('dotenv').config();
 
 const searchRoutes = require('./src/routes/search.routes');
 const userRoutes = require('./src/routes/user.routes');
+const paperRoutes = require('./src/routes/paper.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -32,6 +33,7 @@ app.use(session({
 // ルート設定
 app.use('/', searchRoutes);
 app.use('/api/users', userRoutes);
+app.use('/papers', paperRoutes);
 
 app.get('/', (req, res) => {
   res.render('search/index', {

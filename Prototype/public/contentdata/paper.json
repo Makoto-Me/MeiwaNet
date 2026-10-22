@@ -1,67 +1,46 @@
 [
-    {
-        "id":"1",
-
-        "title": "AI入門",
-
-        "journal": "テスト",
-        
-        "year": 2025,
-
-        "abstract": "サンプルデータ"
-
-    },
-
-    {
-        "id":"2",
-
-        "title": "AI入門2",
-
-        "journal": "テスト",
-
-        "year": 2025,
-
-        "abstract": "サンプルデータ"
-
-    },
-
-    {
-        "id":"3",
-
-        "title": "動物とのふれあいかた",
-
-        "journal": "テスト",
-
-        "year": 2021,
-
-        "abstract": "サンプルデータ"
-
-    },
-
-    {
-        "id":"4",
-
-        "title": "AIによる動物の研究",
-
-        "journal": "テスト",
-
-        "year": 2022,
-
-        "abstract": "サンプルデータ"
-
-    },
-
-    {
-        "id":"5",
-
-        "title": "植物と動物のAI研究",
-
-        "journal": "テスト",
-
-        "year": 2023,
-
-        "abstract": "サンプルデータ"
-
-    }
-
+  {
+    "id": "1",
+    "title": "AI入門",
+    "journal": "テスト",
+    "year": 2025,
+    "abstract": "サンプルデータ"
+  },
+  {
+    "id": "2",
+    "title": "AI入門2",
+    "journal": "テスト",
+    "year": 2025,
+    "abstract": "サンプルデータ"
+  },
+  {
+    "id": "3",
+    "title": "動物とのふれあいかた",
+    "journal": "テスト",
+    "year": 2021,
+    "abstract": "サンプルデータ"
+  },
+  {
+    "id": "4",
+    "title": "AIによる動物の研究",
+    "journal": "テスト",
+    "year": 2022,
+    "abstract": "サンプルデータ"
+  },
+  {
+    "id": "5",
+    "title": "植物と動物のAI研究",
+    "journal": "テスト",
+    "year": 2023,
+    "abstract": "サンプルデータ"
+  },
+  {
+    "id": "6",
+    "title": "大成誠の生態について",
+    "journal": "サンプルデータ",
+    "year": 2026,
+    "abstract": "明和一の変人である大成誠の生態にせまる",
+    "approved": true,
+    "submittedBy": 1
+  }
 ]
