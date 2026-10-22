@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>論文の承認</title>
+</head>
+<body>
+  <h1>承認待ちの論文一覧</h1>
+
+  <p>生徒が提出した論文を確認し、承認してください。</p>
+
+  <% if (papers.length === 0) { %>
+    <p>現在、承認待ちの論文はありません。</p>
+  <% } %>
+
+  <% papers.forEach(paper => { %>
+    <section>
+      <hr>
+
+      <h2><%= paper.title %></h2>
+
+      <p>掲載元：<%= paper.journal %></p>
+      <p>発行年：<%= paper.year %></p>
+      <p>概要：<%= paper.abstract %></p>
+
+      <form
+        action="/papers/applications/<%= paper.id %>/approve"
+        method="POST"
+        onsubmit="return confirm('この論文を承認しますか？');"
+      >
+        <button type="submit">この論文を承認する</button>
+      </form>
+    </section>
+  <% }); %>
+
+  <hr>
+  <p><a href="/">トップページへ戻る</a></p>
+</body>
+</html>
