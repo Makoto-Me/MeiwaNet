@@ -2,39 +2,51 @@
 .main {
     color: black;
     font-size: 80px;
-    font-weight: 900;
 }
 
 .aiueo {
-    font-family: "Yuji Syuku", serif;
+    font-family: "Klee One", cursive;
+  font-weight: 600;
+  font-style: normal;
 }
 .main2{
   color: black;
   font-size: 80px;
-  font-weight: 900;
 }
 .main3{
   color: black;
   font-size: 80px;
-  font-weight: 900; 
 }
 
 .test{
   color: #000000;
-  font-size: 80px;
-  font-family: MS P明朝;
+  font-size: 60px; 
+  font-family: "DotGothic16", sans-serif;
+  font-weight: 450;
+  font-style: normal;
 }
-
 .sub {
     color: black;
     font-size: 40px;
-    font-weight: 600;
+    font-family: "Shippori Mincho", serif;
+    font-weight: 500;
+    font-style: normal;
 }
 
 
 button {
-  background-color: blue;
+  background-color: #ffffff;
   color: whitesmoke;
+}
+
+.material-symbols-outlined {
+color: #000000;
+font-size: 30px;
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
 }
 
 
@@ -58,6 +70,12 @@ button {
   padding: 10px 20px;
   margin-left: 10px;
   box-sizing: border-box;
+
+  font-variation-settings:
+  'FILL' 1,
+  'wght' 800,
+  'GRAD' 0,
+  'opsz' 2
 }
 .header{
   font-size: 16px;
