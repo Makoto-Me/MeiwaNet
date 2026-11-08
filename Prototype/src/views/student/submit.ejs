@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -35,9 +34,19 @@
     </div>
 
     <div>
-      <label for="paperFile">論文ファイル（PDF）</label>
-      <input type="file" id="paperFile" name="paperFile"
-             accept=".pdf,application/pdf" required>
+      <label for="paperFiles">添付ファイル（最大5個）</label>
+      <input
+        type="file"
+        id="paperFiles"
+        name="paperFiles"
+        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg"
+        multiple
+        required
+      >
+      <p>
+        PDF・Word・PowerPoint・Excel・CSV・TXT・PNG・JPGに対応しています。<br>
+        1ファイル10MBまで、合計50MBまで、最大5ファイルです。
+      </p>
     </div>
 
     <button type="submit">論文を提出する</button>

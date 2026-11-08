@@ -1,22 +1,32 @@
-
 const express = require('express');
 const multer = require('multer');
+const path = require('path');
 const router = express.Router();
 
 const paperController = require('../controllers/paper.controller');
 
-// PDFをメモリ上で受け取る
+// 添付を許可するファイル形式
+const allowedExtensions = new Set([
+  '.pdf',
+  '.doc', '.docx',
+  '.ppt', '.pptx',
+  '.xls', '.xlsx',
+  '.csv', '.txt',
+  '.png', '.jpg', '.jpeg'
+]);
+
+// ファイルはメモリ上で受け取り、承認前はprivateフォルダに保存する
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
-    fileSize: 20 * 1024 * 1024 // 最大20MB
+    fileSize: 10 * 1024 * 1024, // 1ファイル最大10MB
+    files: 5                     // 最大5ファイル
   },
   fileFilter: (req, file, cb) => {
-    const path = require('path');
     const ext = path.extname(file.originalname).toLowerCase();
 
-    if (ext !== '.pdf') {
-      return cb(new Error('PDFファイルのみ提出できます'));
+    if (!allowedExtensions.has(ext)) {
+      return cb(new Error('対応していないファイル形式です'));
     }
 
     cb(null, true);
@@ -49,9 +59,9 @@ function requireTeacher(req, res, next) {
   next();
 }
 
-// PDFアップロード時のエラー処理
+// 複数ファイルのアップロード時のエラー処理
 function handleUpload(req, res, next) {
-  upload.single('paperFile')(req, res, (err) => {
+  upload.array('paperFiles', 5)(req, res, (err) => {
     if (err) {
       return res.status(400).send(
         'ファイルのアップロードに失敗しました: ' + err.message

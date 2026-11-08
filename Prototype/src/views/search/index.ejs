@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,10 +6,10 @@
   <title>明和中学校の結び</title>
 
   <link rel="stylesheet" href="/css/style.css">
- <link rel="preconnect" href="https://fonts.googleapis.com">
- <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Klee+One:wght@600&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
- <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Klee+One:wght@600&family=Shippori+Mincho:wght@500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
 
   <style>
     .header {
@@ -30,7 +29,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 0.1px;
-      margin: 0px 0;
+      margin: 0;
     }
 
     .main-menu a {
@@ -39,7 +38,6 @@
       background: #008899;
       color: white;
       text-decoration: none;
-      border-radius: 0px;
     }
 
     .main-menu a:hover {
@@ -50,7 +48,7 @@
       display: flex;
       justify-content: center;
       gap: 8px;
-      margin: 24px 0;
+      margin: 24px 0 36px;
     }
 
     .search-form input {
@@ -61,37 +59,147 @@
     .search-form button {
       padding: 10px 18px;
       cursor: pointer;
-      color: Black;
+      color: black;
+    }
+
+    .discovery-area {
+      width: min(900px, 92%);
+      margin: 35px auto;
+    }
+
+    .discovery-section {
+      margin: 28px 0;
+      padding: 22px;
+      border: 1px solid #d7e2e5;
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .discovery-section h2 {
+      margin-top: 0;
+      color: #006b78;
+    }
+
+    .paper-card {
+      margin: 14px 0;
+      padding: 16px;
+      border-radius: 8px;
+      background: #f3f8f8;
+    }
+
+    .paper-card h3 {
+      margin: 0 0 8px;
+    }
+
+    .paper-meta {
+      color: #526267;
+      font-size: 0.9rem;
+    }
+
+    .random-button {
+      display: inline-block;
+      padding: 12px 20px;
+      border-radius: 6px;
+      background: #008899;
+      color: white;
+      text-decoration: none;
+    }
+
+    .random-button:hover {
+      background: #173d78;
+    }
+
+    .empty-message {
+      color: #59666a;
     }
   </style>
 </head>
 
 <body>
-
   <div class="aiueo">
     <h1>
       <span class="main">明和</span>
-      <!-- <span class="test">.net</span> -->
       <span class="main2">中学校の結び</span>
       <span class="sub">～新たな出会いを～</span>
     </h1>
   </div>
-<div class="header">
-  <nav class="main-menu">
-    <a href="/api/users/login">ログイン</a>
-    <a href="/api/users/register">生徒登録</a>
-    <a href="/api/users/teacher/applications">生徒の申請一覧</a>
-    <a href="/api/users/admin/teachers">先生アカウント作成</a>
-    <a href="/papers/submit">論文を提出</a>
-    <a href="/papers/applications">論文を承認</a>
-  </nav>
-</div>
+
+  <div class="header">
+    <nav class="main-menu">
+      <a href="/api/users/login">ログイン</a>
+      <a href="/api/users/register">生徒登録</a>
+      <a href="/api/users/teacher/applications">生徒の申請一覧</a>
+      <a href="/api/users/admin/teachers">先生アカウント作成</a>
+      <a href="/papers/submit">論文を提出</a>
+      <a href="/papers/applications">論文を承認</a>
+    </nav>
+  </div>
+
   <form class="search-form" action="/search" method="get">
     <input type="text" name="q" placeholder="キーワード">
-    <button type="submit">検索<span class="material-symbols-outlined">
-</span></button>
+    <button type="submit">検索<span class="material-symbols-outlined"></span></button>
   </form>
+
+  <main class="discovery-area">
+    <section class="discovery-section">
+      <h2>🆕 新着論文</h2>
+      <p>最近承認された論文から、新しい探究に出会ってみよう。</p>
+
+      <% if (recentPapers && recentPapers.length > 0) { %>
+        <% recentPapers.forEach(paper => { %>
+          <article class="paper-card">
+            <h3><%= paper.title %></h3>
+            <p><%= paper.abstract || '概要は登録されていません。' %></p>
+            <p class="paper-meta">
+              掲載元：<%= paper.journal || '未登録' %> /
+              発行年：<%= paper.year || '不明' %>
+              <% if (paper.approvedAt) { %>
+                / 承認日：<%= new Date(paper.approvedAt).toLocaleDateString('ja-JP') %>
+              <% } %>
+            </p>
+          </article>
+        <% }) %>
+      <% } else { %>
+        <p class="empty-message">まだ公開されている論文はありません。</p>
+      <% } %>
+    </section>
+
+    <section class="discovery-section">
+      <h2>🎲 ランダム論文</h2>
+      <p>自分では検索しなかったかもしれない論文と、偶然出会ってみよう。</p>
+
+      <% if (randomPaper) { %>
+        <article class="paper-card">
+          <h3><%= randomPaper.title %></h3>
+          <p><%= randomPaper.abstract || '概要は登録されていません。' %></p>
+          <p class="paper-meta">
+            掲載元：<%= randomPaper.journal || '未登録' %> /
+            発行年：<%= randomPaper.year || '不明' %>
+          </p>
+        </article>
+        <a href="/papers/random"
+        class="random-button"
+        onclick="sessionStorage.setItem('scrollPosition', window.scrollY)">
+        🎲 もう一つ探求と出会う
+        </a>
+      <% } else { %>
+        <a href="/papers/random"
+        class="random-button"
+        onclick="sessionStorage.setItem('scrollPosition', window.scrollY)">
+        🎲 新しい探求と出会う
+        </a>
+      <% } %>
+    </section>
+  </main>
+  <script>
+  window.addEventListener('load', () => {
+    const scrollPosition = sessionStorage.getItem('scrollPosition');
+
+    if (scrollPosition !== null) {
+      window.scrollTo(0, Number(scrollPosition));
+      sessionStorage.removeItem('scrollPosition');
+    }
+  });
+  </script>
 </body>
-
 </html>
-
