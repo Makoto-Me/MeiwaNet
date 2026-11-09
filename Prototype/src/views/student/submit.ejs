@@ -3,55 +3,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>論文を提出</title>
+  <title>論文を提出 | 明和中学校の結び</title>
+
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <h1>論文を提出</h1>
 
-  <p>提出する論文の情報を入力してください。</p>
+<body class="submit-page">
 
-  <form action="/papers/submit" method="POST" enctype="multipart/form-data">
-    <div>
-      <label for="title">論文タイトル</label>
-      <input type="text" id="title" name="title" required>
-    </div>
+  <main class="submit-container">
 
-    <div>
-      <label for="journal">掲載元</label>
-      <input type="text" id="journal" name="journal" required>
-    </div>
+    <div class="submit-card">
 
-    <div>
-      <label for="year">発行年</label>
-      <input type="number" id="year" name="year"
-             min="1900" max="2100" required>
-    </div>
+      <h1>論文を提出</h1>
 
-    <div>
-      <label for="abstract">論文の概要</label>
-      <textarea id="abstract" name="abstract"
-                rows="5" required></textarea>
-    </div>
-
-    <div>
-      <label for="paperFiles">添付ファイル（最大5個）</label>
-      <input
-        type="file"
-        id="paperFiles"
-        name="paperFiles"
-        accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg"
-        multiple
-        required
-      >
-      <p>
-        PDF・Word・PowerPoint・Excel・CSV・TXT・PNG・JPGに対応しています。<br>
-        1ファイル10MBまで、合計50MBまで、最大5ファイルです。
+      <p class="submit-description">
+        提出する論文の情報を入力してください。
       </p>
+
+      <form action="/papers/submit"
+            method="POST"
+            enctype="multipart/form-data"
+            class="submit-form">
+
+        <div class="submit-field">
+          <label for="title">論文タイトル</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="論文のタイトルを入力"
+            required
+          >
+        </div>
+
+        <div class="submit-field">
+          <label for="journal">掲載元</label>
+          <input
+            type="text"
+            id="journal"
+            name="journal"
+            placeholder="掲載元を入力"
+            required
+          >
+        </div>
+
+        <div class="submit-field">
+          <label for="year">発行年</label>
+          <input
+            type="number"
+            id="year"
+            name="year"
+            min="1900"
+            max="2100"
+            placeholder="例：2026"
+            required
+          >
+        </div>
+
+        <div class="submit-field">
+          <label for="abstract">論文の概要</label>
+          <textarea
+            id="abstract"
+            name="abstract"
+            rows="6"
+            placeholder="論文の内容や研究の目的などを入力してください。"
+            required
+          ></textarea>
+        </div>
+
+        <div class="submit-field">
+          <label for="paperFiles">添付ファイル</label>
+
+          <div class="file-box">
+            <input
+              type="file"
+              id="paperFiles"
+              name="paperFiles"
+              accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg"
+              multiple
+              required
+            >
+
+            <p class="file-description">
+              対応形式：PDF・Word・PowerPoint・Excel・CSV・TXT・PNG・JPG
+              <br>
+              1ファイル10MBまで・合計50MBまで・最大5ファイル
+            </p>
+          </div>
+        </div>
+
+        <button type="submit" class="submit-button">
+          論文を提出する
+        </button>
+
+      </form>
+
+      <div class="submit-home-link">
+        <a href="/">🏠 タイトル画面へ戻る</a>
+      </div>
+
     </div>
 
-    <button type="submit">論文を提出する</button>
-  </form>
+    <p class="submit-footer">
+      ～ 新たな出会いを ～
+    </p>
 
-  <p><a href="/">タイトル画面へ戻る</a></p>
+  </main>
+
 </body>
 </html>
