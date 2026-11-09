@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>明和中学校の結び</title>
 
@@ -14,9 +14,10 @@
   <style>
     .header {
       display: flex;
-      justify-content: flex-end;
+      justify-content: left;
       gap: 16px;
-      padding: 12px;
+      padding: 2px;
+      background: #008899;
     }
 
     .aiueo {
@@ -34,12 +35,21 @@
 
     .main-menu a {
       display: inline-block;
-      padding: 12px 10px;
+      padding: 3px 2.5px;
       background: #008899;
       color: white;
       text-decoration: none;
     }
-
+    .main-menu b {
+      display: inline-block;
+      padding: 3px 2.5px;
+      background: #008899;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-family: "Shippori Mincho", serif;
+      font-weight: 700;
+    }
     .main-menu a:hover {
       background: #173d78;
     }
@@ -132,6 +142,9 @@
       <a href="/api/users/admin/teachers">先生アカウント作成</a>
       <a href="/papers/submit">論文を提出</a>
       <a href="/papers/applications">論文を承認</a>
+      <b>　<script>
+        document.writeln("最終更新日：" + document.lastModified);
+      </script></a>
     </nav>
   </div>
 
