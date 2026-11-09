@@ -40,7 +40,16 @@
       color: white;
       text-decoration: none;
     }
-
+    .main-menu b {
+      display: inline-block;
+      padding: 3px 2.5px;
+      background: #008899;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-family: "Shippori Mincho", serif;
+      font-weight: 700;
+    }
     .main-menu a:hover {
       background: #173d78;
     }
@@ -133,6 +142,9 @@
       <a href="/api/users/admin/teachers">先生アカウント作成</a>
       <a href="/papers/submit">論文を提出</a>
       <a href="/papers/applications">論文を承認</a>
+      <b>　<script>
+        document.writeln("最終更新日：" + document.lastModified);
+      </script></a>
     </nav>
   </div>
 
@@ -143,9 +155,7 @@
 
   <main class="discovery-area">
     <section class="discovery-section">
-      <h2>🆕 新着論文　<script>
-        document.writeln("最終更新：" + document.lastModified);
-      </script></h2>
+      <h2>🆕 新着論文</h2>
       <p>最近承認された論文から、新しい探究に出会ってみよう。</p>
 
       <% if (recentPapers && recentPapers.length > 0) { %>
