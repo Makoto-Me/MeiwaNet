@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="Shift_JIS">
+  <meta charset="UTF-8>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>明和中学校の結び</title>
 
@@ -14,10 +14,10 @@
   <style>
     .header {
       display: flex;
-      justify-content: flex-end;
+      justify-content: left;
       gap: 16px;
-      padding: 2.5px;
-      background: #007b42;
+      padding: 2px;
+      background: #008899;
     }
 
     .aiueo {
@@ -36,7 +36,7 @@
     .main-menu a {
       display: inline-block;
       padding: 3px 2.5px;
-      background: #007b42;
+      background: #008899;
       color: white;
       text-decoration: none;
     }
@@ -101,7 +101,7 @@
       display: inline-block;
       padding: 12px 20px;
       border-radius: 6px;
-      background: #007b42;
+      background: #008899;
       color: white;
       text-decoration: none;
     }
@@ -143,7 +143,9 @@
 
   <main class="discovery-area">
     <section class="discovery-section">
-      <h2>🆕 新着論文</h2>
+      <h2>🆕 新着論文　<script>
+        document.writeln("最終更新：" + document.lastModified);
+      </script></h2>
       <p>最近承認された論文から、新しい探究に出会ってみよう。</p>
 
       <% if (recentPapers && recentPapers.length > 0) { %>
