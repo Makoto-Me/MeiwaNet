@@ -2,37 +2,75 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <title>アカウント登録</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>アカウント登録 | 明和中学校の結び</title>
+
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
 
-  <h1>アカウント登録</h1>
+<body class="register-page">
 
-  <form action="/api/users/register" method="POST">
+  <main class="register-container">
 
-    <div>
-      <label>名前</label>
-      <input type="text" name="name" required>
+    <div class="register-card">
+
+      <h1>アカウント登録</h1>
+      <p class="register-description">
+        明和中学校の結びへようこそ
+      </p>
+
+      <form action="/api/users/register" method="POST" class="register-form">
+
+        <div class="register-field">
+          <label for="name">名前</label>
+          <input
+            id="name"
+            type="text"
+            name="name"
+            placeholder="名前を入力"
+            required
+          >
+        </div>
+
+        <div class="register-field">
+          <label for="email">メールアドレス</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            placeholder="メールアドレスを入力"
+            required
+          >
+        </div>
+
+        <div class="register-field">
+          <label for="password">パスワード</label>
+          <input
+            id="password"
+            type="password"
+            name="password"
+            placeholder="パスワードを入力"
+            required
+          >
+        </div>
+
+        <button type="submit" class="register-submit">
+          登録する
+        </button>
+
+      </form>
+
+      <div class="register-home-link">
+        <a href="/">🏠 タイトル画面へ戻る</a>
+      </div>
+
     </div>
 
-    <div>
-      <label>メールアドレス</label>
-      <input type="email" name="email" required>
-    </div>
+    <p class="register-footer">
+      ～ 新たな出会いを ～
+    </p>
 
-    <div>
-      <label>パスワード</label>
-      <input type="password" name="password" required>
-    </div>
-
-    <button type="submit">登録する</button>
-
-  </form>
+  </main>
 
 </body>
-
-<div class="back-to-home">
-  <a href="/">🏠 タイトル画面へ戻る</a>
-</div>
-
 </html>

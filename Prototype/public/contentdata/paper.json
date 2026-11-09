@@ -42,5 +42,41 @@
     "abstract": "明和一の変人である大成誠の生態にせまる",
     "approved": true,
     "submittedBy": 1
+  },
+  {
+    "id": "7",
+    "title": "複数ファイル選択テスト",
+    "journal": "ADMIN",
+    "year": 2026,
+    "abstract": "複数の種類の違うファイルを添付できるかのテスト",
+    "files": [
+      {
+        "originalName": "å¾æä¸­å­¦äº¤æµçµ¦é£åº§å¸­è¡¨(ä»®).pdf",
+        "storedName": "file-1.pdf",
+        "size": 51647
+      },
+      {
+        "originalName": "9æ18æ¥ä¸­å­¦äº¤æµçµ¦é£åº§å¸­è¡¨ï¼ä»®ï¼ (3).xlsx",
+        "storedName": "file-2.xlsx",
+        "size": 44367
+      },
+      {
+        "originalName": "9æ18æ¥ä¸­å­¦äº¤æµçµ¦é£åº§å¸­è¡¨ï¼ä»®ï¼ (2).xlsx",
+        "storedName": "file-3.xlsx",
+        "size": 44284
+      },
+      {
+        "originalName": "9æ18æ¥ä¸­å­¦äº¤æµçµ¦é£åº§å¸­è¡¨ï¼ä»®ï¼ (1).xlsx",
+        "storedName": "file-4.xlsx",
+        "size": 43903
+      },
+      {
+        "originalName": "9æ18æ¥ä¸­å­¦äº¤æµçµ¦é£åº§å¸­è¡¨ï¼ä»®ï¼.xlsx",
+        "storedName": "file-5.xlsx",
+        "size": 43863
+      }
+    ],
+    "approved": false,
+    "submittedBy": 1
   }
 ]
