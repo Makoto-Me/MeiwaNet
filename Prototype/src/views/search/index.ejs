@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="ja">
+<!-- 絵文字禁止 -->
 <head>
   <meta charset="UTF-8>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>明和中学校の結び</title>
-
+  <meta name="robots" content="noindex,nofollow"><!-- クローラー弾き -->
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,47 +13,28 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=search" />
 
   <style>
-    .header {
+  .material-symbols-outlined {
+    font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 24;
+    padding: 10px 0px;
+  }
+
+    /* .header {
       display: flex;
       justify-content: left;
       gap: 16px;
       padding: 2px;
       background: #008899;
-    }
+    } */
 
     .aiueo {
       text-align: center;
       margin: 30px 0;
     }
 
-    .main-menu {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.1px;
-      margin: 0;
-    }
-
-    .main-menu a {
-      display: inline-block;
-      padding: 3px 2.5px;
-      background: #008899;
-      color: white;
-      text-decoration: none;
-    }
-    .main-menu b {
-      display: inline-block;
-      padding: 3px 2.5px;
-      background: #008899;
-      color: white;
-      text-decoration: none;
-      font-size: 16px;
-      font-family: "Shippori Mincho", serif;
-      font-weight: 700;
-    }
-    .main-menu a:hover {
-      background: #173d78;
-    }
 
     .search-form {
       display: flex;
@@ -150,7 +132,7 @@
 
   <form class="search-form" action="/search" method="get">
     <input type="text" name="q" placeholder="キーワード">
-    <button type="submit">検索<span class="material-symbols-outlined"></span></button>
+    <button type="submit">検索</button>
   </form>
 
   <main class="discovery-area">

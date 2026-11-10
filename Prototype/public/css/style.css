@@ -109,6 +109,44 @@ form {
     align-items: center;
 }
 
+.header {
+      display: flex;
+      justify-content: left;
+      gap: 16px;
+      padding: 2px;
+      background: #008899;
+}
+
+.main-menu {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.1px;
+      margin: 0;
+    }
+
+    .main-menu a {
+      display: inline-block;
+      padding: 3px 2.5px;
+      background: #008899;
+      color: white;
+      text-decoration: none;
+    }
+    .main-menu b {
+      display: inline-block;
+      padding: 3px 2.5px;
+      background: #008899;
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+      font-family: "Shippori Mincho", serif;
+      font-weight: 700;
+    }
+    .main-menu a:hover {
+      background: #006e7c;
+}
+
+
 .header a {
   text-decoration: none; /* 普段は下線なし */
   color: white;
@@ -516,6 +554,10 @@ body{
   border-color: #2878c8;
   outline: none;
   box-shadow: 0 0 0 3px rgba(40, 120, 200, 0.12);
+}
+
+.results{
+  font-family: "Shippori Mincho", serif;
 }
 
 .file-box {

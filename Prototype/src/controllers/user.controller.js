@@ -27,16 +27,14 @@ exports.register = async (req, res) => {
 };
 
 
-
-// ログイン機能
+//ログイン機能
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
 
     if (!email || !password) {
       return res.status(400).send(
-        'メールアドレスとパスワードを入力してください。' +
-        '<p><a href="/api/users/login">ログイン画面へ戻る</a></p>'
+        'メールアドレスとパスワードを入力してください'
       );
     }
 
@@ -50,25 +48,25 @@ exports.login = async (req, res) => {
       role: user.role
     };
 
-    // セッションを保存してからホーム画面へ移動
-    req.session.save((err) => {
-      if (err) {
-        console.error('セッション保存エラー:', err);
-        return res.status(500).send('ログイン処理に失敗しました');
-      }
+    // 役割ごとに移動先を変更
+    if (user.role === 'admin') {
+      return res.redirect('/api/users/admin/teachers');
+    }
 
-      return res.redirect('/');
-    });
+    if (user.role === 'teacher') {
+      return res.redirect('/api/users/teacher/applications');
+    }
 
+    return res.redirect('/');
   } catch (error) {
-    console.error('ログインエラー:', error);
-
-    res.status(401).send(
+    return res.status(401).send(
       'ログインに失敗しました。メールアドレスとパスワードを確認してください。' +
       '<p><a href="/api/users/login">ログイン画面へ戻る</a></p>'
     );
   }
 };
+
+
 
 
 exports.createTeacher = async (req, res) => {

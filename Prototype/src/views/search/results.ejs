@@ -5,11 +5,16 @@
 <link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
 
 <div class="header">
-  <a href="/">ホーム</a>
-  <a href="menu.html">メニュー</a>
-  <a href="my library.html">マイライブラリ</a>
+    <nav class="main-menu">
+      <a href="/api/users/login">ログイン</a>
+      <a href="/api/users/register">生徒登録</a>
+      <a href="/api/users/teacher/applications">生徒の申請一覧</a>
+      <a href="/api/users/admin/teachers">先生アカウント作成</a>
+      <a href="/papers/submit">論文を提出</a>
+      <a href="/papers/applications">論文を承認</a>
+      
+    </nav>
 </div>
-
   <div class="mama">
    <p style="text-align:center;">「<%= keyword %>」の検索結果: <%= results.length %>件</p>
   </div>
@@ -29,7 +34,7 @@
     <ul style="max-width:700px; margin:0 auto; list-style:none; padding:0;">
       <% results.forEach(function(paper) { %>
         <li style="border:1px solid #ddd; border-radius:10px; padding:16px; margin-bottom:12px;">
-          <h3 style="margin:0 0 8px 0;"><%= paper.title %></h3>
+          <h3 style="margin:0 0 8px 0; font-family: Meiryo UI;"><%= paper.title %></h3>
           <p style="margin:0 0 8px 0; color:#555;"><%= paper.journal %>（<%= paper.year %>年）</p>
           <p style="margin:0;"><%= paper.abstract %></p>
           <% paper.files.forEach(function(file) { %>
