@@ -1,6 +1,6 @@
-
 const express = require('express');
 const path = require('path');
+const fs = require('fs');
 const session = require('express-session');
 require('dotenv').config();
 
@@ -36,7 +36,7 @@ app.use(session({
   }
 }));
 
-// 論文データ・PDFはログイン済みの利用者だけに配信
+// 論文データ・添付ファイルはログイン済みの利用者だけに配信
 app.use(
   '/contentdata',
   (req, res, next) => {
@@ -49,7 +49,6 @@ app.use(
 );
 
 // CSSや画面用画像など、通常の公開ファイル
-// contentdataへのアクセスは上のミドルウェアで先に確認する
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ログイン・生徒登録はログイン前でも利用できる
@@ -70,15 +69,78 @@ app.use((req, res, next) => {
   next();
 });
 
+// 論文データを読み込み、公開済みの論文だけを返す
+const paperDataPath = path.join(
+  __dirname,
+  'public',
+  'contentdata',
+  'paper.json'
+);
+
+function getApprovedPapers() {
+  if (!fs.existsSync(paperDataPath)) {
+    return [];
+  }
+
+  const papers = JSON.parse(fs.readFileSync(paperDataPath, 'utf8'));
+
+  return papers
+    // approved:false は承認待ちなので表示しない。
+    // approvedが未設定の古いデータは、従来の検索機能と同じ扱いで表示する。
+    .filter(paper => paper.approved === true || paper.approved === undefined)
+    .sort((a, b) => {
+      const dateA = a.approvedAt
+        ? new Date(a.approvedAt).getTime()
+        : new Date(Number(a.year) || 2000, 0, 1).getTime();
+
+      const dateB = b.approvedAt
+        ? new Date(b.approvedAt).getTime()
+        : new Date(Number(b.year) || 2000, 0, 1).getTime();
+
+      return dateB - dateA;
+    });
+}
+
+function renderHome(res, randomPaper = null) {
+  try {
+    const approvedPapers = getApprovedPapers();
+
+    res.render('search/index', {
+      title: '明附中の論文置き場',
+      recentPapers: approvedPapers.slice(0, 5),
+      randomPaper
+    });
+  } catch (error) {
+    console.error('トップページの論文読み込みエラー:', error);
+    res.status(500).send('論文データの読み込みに失敗しました');
+  }
+}
+
 // ルート設定
 app.use('/', searchRoutes);
 app.use('/api/users', userRoutes);
 app.use('/papers', paperRoutes);
 
+// トップページ：新着論文を表示
 app.get('/', (req, res) => {
-  res.render('search/index', {
-    title: '明附中の論文置き場'
-  });
+  renderHome(res);
+});
+
+// ランダム論文：承認済みの論文から1件選ぶ
+app.get('/papers/random', (req, res) => {
+  try {
+    const papers = getApprovedPapers();
+
+    if (papers.length === 0) {
+      return renderHome(res);
+    }
+
+    const randomIndex = Math.floor(Math.random() * papers.length);
+    renderHome(res, papers[randomIndex]);
+  } catch (error) {
+    console.error('ランダム論文の取得エラー:', error);
+    res.status(500).send('ランダム論文の取得に失敗しました');
+  }
 });
 
 app.listen(PORT, () => {
