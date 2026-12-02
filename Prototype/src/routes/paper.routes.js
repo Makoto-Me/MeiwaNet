@@ -18,6 +18,7 @@ const allowedExtensions = new Set([
 // ファイルはメモリ上で受け取り、承認前はprivateフォルダに保存する
 const upload = multer({
   storage: multer.memoryStorage(),
+  defParamCharset: 'utf8',
   limits: {
     fileSize: 10 * 1024 * 1024, // 1ファイル最大10MB
     files: 5                     // 最大5ファイル
@@ -98,5 +99,22 @@ router.post(
   requireTeacher,
   paperController.approvePaper
 );
+
+// 先生：承認待ち論文の添付ファイルを確認
+router.get(
+  '/applications/:id/files/:filename',
+  requireTeacher,
+  paperController.viewPendingFile
+);
+
+// 先生：論文を承認しない
+router.post(
+  '/applications/:id/reject',
+  requireTeacher,
+  paperController.rejectPaper
+);
+
+// 生徒が自分の提出履歴を確認する
+router.get('/my-papers', requireStudent, paperController.myPapers);
 
 module.exports = router;

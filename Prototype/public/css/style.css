@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 }
 
 .main {
@@ -106,10 +106,9 @@ body{
 input:focus {
     outline: none;
 }
+
 form {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  text-align: left;
 }
 
 .header {
@@ -632,4 +631,394 @@ body{
   .submit-card h1 {
     font-size: 24px;
   }
+}
+
+/*論文承認画面*/
+
+.approval-page {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #e3f2fd, #f5f9ff);
+  font-family: sans-serif;
+  box-sizing: border-box;
+}
+
+.approval-container {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 45px 20px;
+  box-sizing: border-box;
+}
+
+.approval-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.approval-header h1 {
+  color: #263b50;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.approval-header p {
+  color: #8293a5;
+  font-size: 15px;
+}
+
+.approval-count {
+  margin-bottom: 18px;
+  color: #52677c;
+  font-size: 15px;
+}
+
+.approval-count strong {
+  color: #2878c8;
+  font-size: 20px;
+}
+
+.approval-card {
+  background: white;
+  padding: 30px;
+  margin-bottom: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 22px rgba(40, 100, 160, 0.10);
+}
+
+.approval-card-header {
+  margin-bottom: 15px;
+}
+
+.approval-label {
+  display: inline-block;
+  padding: 6px 13px;
+  background: #fff3dc;
+  color: #b7791f;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.approval-card h2 {
+  color: #263b50;
+  font-size: 23px;
+  margin: 10px 0 22px;
+  line-height: 1.5;
+}
+
+.approval-details {
+  display: flex;
+  gap: 35px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-top: 1px solid #edf1f5;
+  border-bottom: 1px solid #edf1f5;
+}
+
+.approval-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #34495e;
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #8293a5;
+  font-size: 12px;
+}
+
+.approval-abstract {
+  margin: 22px 0;
+  padding: 18px;
+  background: #f8fbff;
+  border-radius: 10px;
+}
+
+.approval-abstract h3 {
+  margin: 0 0 10px;
+  color: #34495e;
+  font-size: 15px;
+}
+
+.approval-abstract p {
+  margin: 0;
+  color: #52677c;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.approval-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #2878c8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.approval-button:hover {
+  background: #1b5b9b;
+  transform: translateY(-2px);
+}
+
+.approval-empty {
+  background: white;
+  padding: 55px 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 6px 22px rgba(40, 100, 160, 0.10);
+}
+
+.empty-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #e3f5eb;
+  color: #269b62;
+  font-size: 30px;
+}
+
+.approval-empty h2 {
+  color: #34495e;
+  font-size: 19px;
+}
+
+.approval-empty p {
+  color: #8293a5;
+  font-size: 14px;
+}
+
+.approval-home {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.approval-home a {
+  color: #2878c8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.approval-home a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .approval-card {
+    padding: 22px 18px;
+  }
+
+  .approval-header h1 {
+    font-size: 25px;
+  }
+
+  .approval-card h2 {
+    font-size: 19px;
+  }
+
+  .approval-details {
+    gap: 20px;
+  }
+}
+
+.approval-files {
+  margin-top: 20px;
+  padding: 18px;
+  background: #f4f8fc;
+  border-radius: 12px;
+}
+
+.approval-files h3 {
+  margin-top: 0;
+  color: #315b85;
+}
+
+.approval-file {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 8px;
+  background: white;
+  border: 1px solid #dce7f2;
+  border-radius: 8px;
+}
+
+.approval-file a {
+  color: #2878c7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.approval-file a:hover {
+  text-decoration: underline;
+}
+
+/* 承認・却下ボタン */
+.approval-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.approval-actions form {
+  flex: 1;
+}
+
+.approval-actions button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 却下ボタン */
+.reject-button {
+  background: #fce8e8;
+  color: #c0392b;
+  border: 1px solid #e8baba !important;
+}
+
+.reject-button:hover {
+  background: #f7d5d5;
+}
+
+/* 却下理由の入力欄 */
+.reject-form {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.reject-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 160px;
+  padding: 14px;
+  margin-top: 10px;
+  box-sizing: border-box;
+
+  font-size: 16px;
+  line-height: 1.6;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+
+  resize: vertical;
+}
+
+/* 入力欄にフォーカスしたとき */
+.reject-form textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 4px rgba(74, 144, 226, 0.3);
+}
+
+/* 提出履歴画面だけに適用 */
+body.my-papers-page {
+  display: block;
+  background: #ffffff;
+  color: #333333;
+}
+
+.my-papers-container {
+  color: #333333;
+}
+
+.my-papers-header h1 {
+  color: #222222 !important;
+}
+
+.my-papers-header p {
+  color: #666666 !important;
+}
+
+/* 論文がない場合の表示 */
+.my-paper-empty {
+  background: #f3f6fa !important;
+  color: #333333 !important;
+}
+
+.my-paper-empty h2 {
+  color: #333333 !important;
+}
+
+.my-paper-empty p {
+  color: #666666 !important;
+}
+
+/* トップページへのリンク */
+.my-papers-home a {
+  color: #3978c5 !important;
+}
+
+.my-papers-home a:hover {
+  color: #245a9b !important;
+}
+
+/* 検索結果画面の検索バー */
+.search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+.search-form input {
+  flex: 1;
+  width: auto;
+  max-width: 600px;
+  min-width: 0;
+  margin: 0;
+}
+
+.search-form button {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+/* トップページの検索フォーム */
+.index-page .search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 700px;
+  margin: 24px auto 36px;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+.index-page .search-form input {
+  width: 300px;
+  max-width: 65%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.index-page .search-form button {
+  flex-shrink: 0;
+  margin: 0;
 }

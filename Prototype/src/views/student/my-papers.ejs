@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自分の提出履歴 | 明和中学校の結び</title>
+
+  <link rel="stylesheet" href="/css/style.css">
+
+  <style>
+    .my-papers-container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 25px;
+    }
+
+    .my-papers-header {
+      margin-bottom: 30px;
+    }
+
+    .my-paper-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      padding: 25px;
+      margin-bottom: 20px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+    }
+
+    .my-paper-card h2 {
+      margin-top: 15px;
+    }
+
+    .paper-status {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-approved {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-rejected {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .rejection-box {
+      background: #fff5f5;
+      border-left: 5px solid #dc3545;
+      padding: 18px;
+      margin-top: 20px;
+      border-radius: 6px;
+    }
+
+    .rejection-box h3 {
+      margin-top: 0;
+      color: #c82333;
+    }
+
+    .rejection-box p {
+      white-space: pre-wrap;
+      line-height: 1.7;
+    }
+
+    .my-paper-abstract {
+      margin-top: 20px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .my-paper-empty {
+      background: #f5f7fa;
+      padding: 40px 20px;
+      text-align: center;
+      border-radius: 12px;
+    }
+
+    .my-papers-home {
+      margin-top: 30px;
+      text-align: center;
+    }
+  </style>
+</head>
+
+<body class="my-papers-page">
+
+  <main class="my-papers-container">
+
+    <header class="my-papers-header">
+      <h1>自分の提出履歴</h1>
+      <p>これまでに提出した論文の状態を確認できます。</p>
+    </header>
+
+    <% if (papers.length === 0) { %>
+
+      <div class="my-paper-empty">
+        <h2>提出した論文はありません</h2>
+        <p>論文を提出すると、ここに表示されます。</p>
+      </div>
+
+    <% } else { %>
+
+      <p>提出した論文：<strong><%= papers.length %></strong> 件</p>
+
+      <% papers.forEach(paper => { %>
+
+        <section class="my-paper-card">
+
+          <% if (paper.approved === true) { %>
+
+            <span class="paper-status status-approved">
+              承認済み・公開中
+            </span>
+
+          <% } else if (paper.status === 'rejected') { %>
+
+            <span class="paper-status status-rejected">
+              却下
+            </span>
+
+          <% } else { %>
+
+            <span class="paper-status status-pending">
+              先生の確認待ち
+            </span>
+
+          <% } %>
+
+          <h2><%= paper.title %></h2>
+
+          <p>
+            <strong>掲載元：</strong>
+            <%= paper.journal || '未入力' %>
+          </p>
+
+          <p>
+            <strong>発行年：</strong>
+            <%= paper.year || '未入力' %>年
+          </p>
+
+          <div class="my-paper-abstract">
+            <strong>論文の概要</strong>
+            <p><%= paper.abstract || '概要はありません。' %></p>
+          </div>
+
+          <% if (paper.files && paper.files.length > 0) { %>
+
+            <div>
+              <strong>添付ファイル：</strong>
+
+              <% paper.files.forEach(file => { %>
+                <p><%= file.originalName %></p>
+              <% }) %>
+            </div>
+
+          <% } %>
+
+          <% if (paper.status === 'rejected') { %>
+
+            <div class="rejection-box">
+              <h3>先生からの却下理由</h3>
+
+              <p><%= paper.rejectionReason || '却下理由は登録されていません。' %></p>
+            </div>
+
+            <p>
+              内容を修正して再提出できるようにする予定です。
+            </p>
+
+          <% } %>
+
+        </section>
+
+      <% }); %>
+
+    <% } %>
+
+    <div class="my-papers-home">
+      <a href="/">🏠 トップページへ戻る</a>
+    </div>
+
+  </main>
+
+</body>
+</html>

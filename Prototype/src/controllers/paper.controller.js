@@ -208,10 +208,13 @@ exports.submitPaper = (req, res) => {
 exports.pendingPapers = (req, res) => {
   try {
     const papers = readPapers().filter(
-      paper => paper.approved === false
+      paper =>
+        paper.approved === false &&
+        paper.status !== 'rejected'
     );
 
     res.render('teacher/paper-applications', { papers });
+
   } catch (error) {
     console.error('論文一覧エラー:', error);
     res.status(500).send('論文一覧の表示に失敗しました');
@@ -270,5 +273,165 @@ exports.approvePaper = (req, res) => {
   } catch (error) {
     console.error('論文承認エラー:', error);
     res.status(500).send('論文の承認中にエラーが発生しました');
+  }
+};
+
+// 先生が承認待ち論文の添付ファイルを確認する
+exports.viewPendingFile = (req, res) => {
+  try {
+    const papers = readPapers();
+
+    // 指定された論文を探す
+    const paper = papers.find(
+      item =>
+        String(item.id) === String(req.params.id) &&
+        item.approved === false
+    );
+
+    if (!paper) {
+      return res.status(404).send('論文が見つかりません');
+    }
+
+    // 登録されている添付ファイルから探す
+    const file = (paper.files || []).find(
+      item => item.storedName === req.params.filename
+    );
+
+    if (!file) {
+      return res.status(404).send('ファイルが見つかりません');
+    }
+
+    // 保存先のパスを安全に確認する
+    const rootDir = path.resolve(pendingDir);
+    const filePath = path.resolve(
+      rootDir,
+      String(paper.id),
+      file.storedName
+    );
+
+    if (!filePath.startsWith(rootDir + path.sep)) {
+      return res.status(403).send('アクセスできません');
+    }
+
+    if (!fs.existsSync(filePath)) {
+      return res.status(404).send('ファイルが見つかりません');
+    }
+
+    const ext = path.extname(file.storedName).toLowerCase();
+
+    const mimeTypes = {
+      '.pdf': 'application/pdf',
+      '.png': 'image/png',
+      '.jpg': 'image/jpeg',
+      '.jpeg': 'image/jpeg'
+    };
+
+    // PDF・画像はブラウザで表示する
+    const canPreview = Object.prototype.hasOwnProperty.call(
+      mimeTypes,
+      ext
+    );
+
+    res.setHeader(
+      'Content-Type',
+      mimeTypes[ext] || 'application/octet-stream'
+    );
+
+    res.setHeader(
+      'Content-Disposition',
+      `${canPreview ? 'inline' : 'attachment'}; filename="${file.storedName}"`
+    );
+
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+
+    res.sendFile(filePath);
+
+  } catch (error) {
+    console.error('添付ファイル表示エラー:', error);
+    res.status(500).send('ファイルを開けませんでした');
+  }
+};
+
+// 先生が論文を却下する
+exports.rejectPaper = (req, res) => {
+  try {
+    const papers = readPapers();
+
+    const index = papers.findIndex(
+      paper =>
+        String(paper.id) === String(req.params.id) &&
+        paper.approved === false &&
+        paper.status !== 'rejected'
+    );
+
+    if (index === -1) {
+      return res.status(404).send(
+        '承認待ちの論文が見つかりません'
+      );
+    }
+
+    // 却下理由を取得
+    const rejectionReason = String(
+      req.body.rejectionReason || ''
+    ).trim();
+
+    // 却下理由の入力チェック
+    if (!rejectionReason) {
+      return res.status(400).send(
+        '却下理由を入力してください'
+      );
+    }
+
+    if (rejectionReason.length > 500) {
+      return res.status(400).send(
+        '却下理由は500文字以内で入力してください'
+      );
+    }
+
+    const paper = papers[index];
+
+    // 論文を削除せず、却下状態にする
+    paper.approved = false;
+    paper.status = 'rejected';
+    paper.rejectionReason = rejectionReason;
+    paper.rejectedAt = new Date().toISOString();
+
+    // JSONを更新
+    savePapers(papers);
+
+    // 添付ファイルは削除せず、そのまま残す
+
+    res.redirect('/papers/applications');
+
+  } catch (error) {
+    console.error('論文却下エラー:', error);
+    res.status(500).send(
+      '論文の却下中にエラーが発生しました'
+    );
+  }
+};
+
+// 生徒が自分の提出履歴を確認する
+exports.myPapers = (req, res) => {
+  try {
+    const studentId = String(req.session.user.id);
+
+    // ログイン中の生徒が提出した論文だけ取得
+    const papers = readPapers()
+      .filter(paper =>
+        String(paper.submittedBy) === studentId
+      )
+      .sort((a, b) => {
+        return new Date(b.submittedAt || 0) -
+               new Date(a.submittedAt || 0);
+      });
+
+    res.render('student/my-papers', { papers });
+
+  } catch (error) {
+    console.error('提出履歴エラー:', error);
+    res.status(500).send(
+      '提出履歴の表示に失敗しました'
+    );
   }
 };

@@ -18,7 +18,8 @@
     "title": "動物とのふれあいかた",
     "journal": "テスト",
     "year": 2021,
-    "abstract": "サンプルデータ"  },
+    "abstract": "サンプルデータ"
+  },
   {
     "id": "4",
     "title": "AIによる動物の研究",
@@ -32,5 +33,41 @@
     "journal": "テスト",
     "year": 2023,
     "abstract": "サンプルデータ"
+  },
+  {
+    "id": "11",
+    "title": "探求に役立つアプリを作る",
+    "journal": "ADMIN",
+    "year": 2026,
+    "abstract": "新しく探求学習を始める明和付属中学校生徒に、先行研究や同じようなテーマを持った仲間を探せたらより探求学習が始めやすくなるのではないかと思い、私たちは生徒たちの論文を確認できるデータベースとしてアプリを開発することにした。",
+    "files": [
+      {
+        "originalName": "中間発表　ポスター.pptx",
+        "storedName": "file-1.pptx",
+        "size": 2480886
+      }
+    ],
+    "approved": false,
+    "submittedBy": 1,
+    "status": "rejected",
+    "rejectionReason": "ダメでーす",
+    "rejectedAt": "2026-12-02T10:40:51.940Z"
+  },
+  {
+    "id": "12",
+    "title": "スズメはなぜ小さいのか",
+    "journal": "テストサンプル",
+    "year": 2026,
+    "abstract": "スズメはなぜ小さいのか、その謎を探る",
+    "files": [
+      {
+        "originalName": "hummer.png",
+        "storedName": "file-1.png",
+        "size": 1185
+      }
+    ],
+    "approved": true,
+    "submittedBy": 1,
+    "approvedAt": "2026-12-02T10:40:31.672Z"
   }
 ]

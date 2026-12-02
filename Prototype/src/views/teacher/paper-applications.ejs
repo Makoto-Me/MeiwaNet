@@ -1,41 +1,147 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>論文の承認</title>
+  <title>論文の承認 | 明和中学校の結び</title>
+
+  <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-  <h1>承認待ちの論文一覧</h1>
 
-  <p>生徒が提出した論文を確認し、承認してください。</p>
+<body class="approval-page">
 
-  <% if (papers.length === 0) { %>
-    <p>現在、承認待ちの論文はありません。</p>
-  <% } %>
+  <main class="approval-container">
 
-  <% papers.forEach(paper => { %>
-    <section>
-      <hr>
+    <header class="approval-header">
+      <h1>論文の承認</h1>
+      <p>生徒が提出した論文を確認し、承認してください。</p>
+    </header>
 
-      <h2><%= paper.title %></h2>
+    <% if (papers.length === 0) { %>
 
-      <p>掲載元：<%= paper.journal %></p>
-      <p>発行年：<%= paper.year %></p>
-      <p>概要：<%= paper.abstract %></p>
+      <div class="approval-empty">
+        <div class="empty-icon">✓</div>
+        <h2>現在、承認待ちの論文はありません。</h2>
+        <p>新しい論文が提出されると、ここに表示されます。</p>
+      </div>
 
-      <form
-        action="/papers/applications/<%= paper.id %>/approve"
-        method="POST"
-        onsubmit="return confirm('この論文を承認しますか？');"
-      >
-        <button type="submit">この論文を承認する</button>
-      </form>
-    </section>
-  <% }); %>
+    <% } else { %>
 
-  <hr>
-  <p><a href="/">トップページへ戻る</a></p>
+      <div class="approval-count">
+        承認待ち：<strong><%= papers.length %></strong> 件
+      </div>
+
+      <% papers.forEach(paper => { %>
+
+        <section class="approval-card">
+
+          <div class="approval-card-header">
+            <span class="approval-label">承認待ち</span>
+          </div>
+
+          <h2><%= paper.title %></h2>
+
+          <div class="approval-details">
+
+            <div class="approval-detail">
+              <span class="detail-label">掲載元</span>
+              <span><%= paper.journal %></span>
+            </div>
+
+            <div class="approval-detail">
+              <span class="detail-label">発行年</span>
+              <span><%= paper.year %>年</span>
+            </div>
+
+          </div>
+
+          <div class="approval-abstract">
+            <h3>論文の概要</h3>
+            <p><%= paper.abstract %></p>
+          </div>
+
+          <!-- 添付ファイル -->
+          <div class="approval-files">
+            <h3>添付ファイル</h3>
+
+            <% if (paper.files && paper.files.length > 0) { %>
+
+              <% paper.files.forEach(file => { %>
+
+                <div class="approval-file">
+                  <span><%= file.originalName %></span>
+
+                  <a
+                    href="/papers/applications/<%= paper.id %>/files/<%= encodeURIComponent(file.storedName) %>"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    開く・ダウンロード
+                  </a>
+                </div>
+
+              <% }) %>
+
+            <% } else { %>
+
+              <p>添付ファイルはありません。</p>
+
+            <% } %>
+          </div>
+
+          <div class="approval-actions">
+
+            <!-- 承認ボタン -->
+            <form
+              action="/papers/applications/<%= paper.id %>/approve"
+              method="POST"
+              onsubmit="return confirm('この論文を承認しますか？');"
+            >
+              <button type="submit" class="approval-button">
+                ✓ この論文を承認する
+              </button>
+            </form>
+
+            <!-- 却下フォーム -->
+            <form
+              action="/papers/applications/<%= paper.id %>/reject"
+              method="POST"
+              onsubmit="return confirm('この論文を却下しますか？入力した理由は生徒に表示されます。');"
+              class="reject-form"
+            >
+
+              <label for="rejectionReason-<%= paper.id %>">
+                <strong>却下理由</strong>
+              </label>
+
+              <textarea
+                id="rejectionReason-<%= paper.id %>"
+                name="rejectionReason"
+                rows="4"
+                maxlength="500"
+                placeholder="論文を却下する理由を入力してください。生徒が提出履歴から確認できます。"
+                required
+              ></textarea>
+
+              <button type="submit" class="reject-button">
+                ✕ この論文を却下する
+              </button>
+
+            </form>
+
+          </div>
+
+        </section>
+
+      <% }); %>
+
+    <% } %>
+
+    <div class="approval-home">
+      <a href="/">🏠 トップページへ戻る</a>
+    </div>
+
+  </main>
+
 </body>
 </html>
