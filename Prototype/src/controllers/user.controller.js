@@ -102,9 +102,7 @@ exports.pendingStudents = (req, res) => {
   }
 };
 
-/**
- * 先生向け：生徒を承認する
- */
+/*先生向け：生徒を承認する*/
 exports.approveStudent = (req, res) => {
   try {
     const student = userService.approveStudent(req.params.id);

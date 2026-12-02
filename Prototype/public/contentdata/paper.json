@@ -18,8 +18,7 @@
     "title": "動物とのふれあいかた",
     "journal": "テスト",
     "year": 2021,
-    "abstract": "サンプルデータ"
-  },
+    "abstract": "サンプルデータ"  },
   {
     "id": "4",
     "title": "AIによる動物の研究",
@@ -33,23 +32,5 @@
     "journal": "テスト",
     "year": 2023,
     "abstract": "サンプルデータ"
-  },
-  {
-    "id": "6",
-    "title": "大成誠の生態について",
-    "journal": "サンプルデータ",
-    "year": 2026,
-    "abstract": "明和一の変人である大成誠の生態にせまる",
-    "approved": true,
-    "submittedBy": 1
-  },
-  {
-    "id": "7",
-    "title": "清田賢寿の生態について",
-    "journal": "清田賢寿",
-    "year": 2012,
-    "abstract": "希少生物清田賢寿の生態を調査した！！！",
-    "approved": true,
-    "submittedBy": 1
   }
 ]
