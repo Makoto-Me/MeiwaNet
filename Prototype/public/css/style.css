@@ -954,7 +954,10 @@ body.my-papers-page {
   background: #f3f6fa !important;
   color: #333333 !important;
 }
-
+.paper-card{
+  border: 1px solid transparent;
+  transition: border-coler 0.2s, box-shadow 0.2s, transform 0.2s;
+}
 .my-paper-empty h2 {
   color: #333333 !important;
 }
