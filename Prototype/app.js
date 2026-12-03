@@ -36,15 +36,6 @@ app.use(session({
   }
 }));
 
-// ログイン中のユーザー情報をEJSで使えるようにする
-app.use((req, res, next) => {
-  res.locals.currentUser = req.session.user || null;
-  next();
-});
-
-app.use('/', searchRoutes);
-app.use('/users', userRoutes);
-
 // 論文データ・添付ファイルはログイン済みの利用者だけに配信
 app.use(
   '/contentdata',

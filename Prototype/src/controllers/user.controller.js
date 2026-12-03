@@ -50,11 +50,11 @@ exports.login = async (req, res) => {
 
     // 役割ごとに移動先を変更
     if (user.role === 'admin') {
-      return res.redirect('/');
+      return res.redirect('/api/users/admin/teachers');
     }
 
     if (user.role === 'teacher') {
-      return res.redirect('/');
+      return res.redirect('/api/users/teacher/applications');
     }
 
     return res.redirect('/');
