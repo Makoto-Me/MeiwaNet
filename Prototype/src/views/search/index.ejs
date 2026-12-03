@@ -45,7 +45,7 @@
 
     .search-form input {
       padding: 10px;
-      width: min(300px, 65%);
+      width: min(500px, 75%);
     }
 
     .search-form button {
@@ -62,21 +62,22 @@
     .discovery-section {
       margin: 28px 0;
       padding: 22px;
-      border: 1px solid #d7e2e5;
+      border: 1px solid #d5e5e3;
       border-radius: 12px;
-      background: light-dark(#fff, #000);
+      background: #ffffff;
+      box-shadow: 0 8px 26px rgba(39, 86, 91, 0.08);
     }
 
     .discovery-section h2 {
       margin-top: 0;
-      color: #006b78;
+      color: #286d78;
     }
 
     .paper-card {
       margin: 14px 0;
       padding: 16px;
       border-radius: 8px;
-      background: light-dark(f3f8f8, #0c0707);
+      background: #f1f8f6;
     }
 
     .paper-card h3 {
@@ -92,13 +93,13 @@
       display: inline-block;
       padding: 12px 20px;
       border-radius: 6px;
-      background: #008899;
+      background: #347f8a;
       color: white;
       text-decoration: none;
     }
 
     .random-button:hover {
-      background: #173d78;
+      background: #286b74;
     }
 
     .empty-message {
@@ -117,13 +118,29 @@
 
   <div class="header">
     <nav class="main-menu">
-      <a href="/api/users/login">ログイン</a>
-      <a href="/api/users/register">生徒登録</a>
-      <a href="/api/users/teacher/applications">生徒の申請一覧</a>
-      <a href="/api/users/admin/teachers">先生アカウント作成</a>
-      <a href="/papers/submit">論文を提出</a>
-      <a href="/papers/applications">論文を承認</a>
-      <a href="/papers/my-papers">提出履歴</a>
+      <% if (!currentUser) { %>
+    <!-- 未ログイン -->
+    <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/register">生徒登録</a>
+
+  <% } else if (currentUser.role === 'student') { %>
+    <!-- 生徒 -->
+     <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/register">生徒登録</a>
+    <a href="/papers/submit">論文提出</a>
+    <a href="/papers/my-papers">提出履歴</a>
+
+  <% } else if (currentUser.role === 'teacher') { %>
+    <!-- 先生 -->
+     <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/teacher/applications">生徒のアカウント申請一覧</a>
+    <a href="/papers/applications">論文承認</a>
+
+  <% } else if (currentUser.role === 'admin') { %>
+    <!-- 管理者 -->
+     <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/admin/teachers">先生アカウント作成</a>
+  <% } %>
       <b>　<script>
         document.writeln("最終更新日：" + document.lastModified);
       </script></a>
@@ -142,17 +159,19 @@
 
       <% if (recentPapers && recentPapers.length > 0) { %>
         <% recentPapers.forEach(paper => { %>
-          <article class="paper-card">
-            <h3><%= paper.title %></h3>
-            <p><%= paper.abstract || '概要は登録されていません。' %></p>
-            <p class="paper-meta">
-              掲載元：<%= paper.journal || '未登録' %> /
-              発行年：<%= paper.year || '不明' %>
-              <% if (paper.approvedAt) { %>
-                / 承認日：<%= new Date(paper.approvedAt).toLocaleDateString('ja-JP') %>
-              <% } %>
-            </p>
-          </article>
+          <a class="paper-card-link" href="/papers/<%= encodeURIComponent(paper.id) %>">
+            <article class="paper-card">
+              <h3><%= paper.title %></h3>
+              <p><%= paper.abstract || '概要は登録されていません。' %></p>
+              <p class="paper-meta">
+                掲載元：<%= paper.journal || '未登録' %> /
+                発行年：<%= paper.year || '不明' %>
+                <% if (paper.approvedAt) { %>
+                  / 承認日：<%= new Date(paper.approvedAt).toLocaleDateString('ja-JP') %>
+                <% } %>
+              </p>
+            </article>
+          </a>
         <% }) %>
       <% } else { %>
         <p class="empty-message">まだ公開されている論文はありません。</p>
