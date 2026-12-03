@@ -98,13 +98,13 @@
       display: inline-block;
       padding: 12px 20px;
       border-radius: 6px;
-      background: var(--school-red);
+      background: var(--school-blue);
       color: white;
       text-decoration: none;
     }
 
     .random-button:hover {
-      background: var(--school-red-dark);
+      background: var(--school-blue-dark);
     }
 
     .empty-message {
@@ -148,17 +148,19 @@
 
       <% if (recentPapers && recentPapers.length > 0) { %>
         <% recentPapers.forEach(paper => { %>
-          <article class="paper-card">
-            <h3><%= paper.title %></h3>
-            <p><%= paper.abstract || '概要は登録されていません。' %></p>
-            <p class="paper-meta">
-              掲載元：<%= paper.journal || '未登録' %> /
-              発行年：<%= paper.year || '不明' %>
-              <% if (paper.approvedAt) { %>
-                / 承認日：<%= new Date(paper.approvedAt).toLocaleDateString('ja-JP') %>
-              <% } %>
-            </p>
-          </article>
+          <a class="paper-card-link" href="/papers/<%= encodeURIComponent(paper.id) %>">
+            <article class="paper-card">
+              <h3><%= paper.title %></h3>
+              <p><%= paper.abstract || '概要は登録されていません。' %></p>
+              <p class="paper-meta">
+                掲載元：<%= paper.journal || '未登録' %> /
+                発行年：<%= paper.year || '不明' %>
+                <% if (paper.approvedAt) { %>
+                  / 承認日：<%= new Date(paper.approvedAt).toLocaleDateString('ja-JP') %>
+                <% } %>
+              </p>
+            </article>
+          </a>
         <% }) %>
       <% } else { %>
         <p class="empty-message">まだ公開されている論文はありません。</p>

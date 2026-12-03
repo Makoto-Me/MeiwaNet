@@ -152,6 +152,49 @@ app.get('/papers/random', (req, res) => {
   }
 });
 
+// 公開済み論文の詳細
+app.get('/papers/:id', (req, res) => {
+  try {
+    const paper = getApprovedPapers().find(
+      item => String(item.id) === req.params.id
+    );
+
+    if (!paper) {
+      return res.status(404).send('公開された論文が見つかりません');
+    }
+
+    const contentRoot = path.resolve(path.dirname(paperDataPath));
+    const paperDirectory = path.resolve(contentRoot, String(paper.id));
+
+    if (!paperDirectory.startsWith(contentRoot + path.sep)) {
+      return res.status(404).send('公開された論文が見つかりません');
+    }
+
+    const fileNames = new Map(
+      (Array.isArray(paper.files) ? paper.files : [])
+        .filter(file =>
+          file && typeof file.storedName === 'string'
+        )
+        .map(file => [file.storedName, file.originalName])
+    );
+
+    // Older records may not store attachment metadata, so use the published directory.
+    const files = fs.existsSync(paperDirectory)
+      ? fs.readdirSync(paperDirectory, { withFileTypes: true })
+        .filter(entry => entry.isFile())
+        .map(entry => ({
+          storedName: entry.name,
+          originalName: fileNames.get(entry.name) || entry.name
+        }))
+      : [];
+
+    res.render('paper/detail', { paper, files });
+  } catch (error) {
+    console.error('論文詳細の表示エラー:', error);
+    res.status(500).send('論文詳細の表示に失敗しました');
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`サーバー起動: ポート ${PORT}`);
 });
