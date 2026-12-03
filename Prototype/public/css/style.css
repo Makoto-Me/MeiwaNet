@@ -69,8 +69,8 @@ input {
 }
 button {
   border-radius: 10px;
-  font-size: 18px;
-  padding: 10px 20px;
+  font-size: 20px;
+  padding: 8px 12px;
   margin-left: 10px;
   box-sizing: border-box;
 
@@ -86,7 +86,7 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  height: 25px;
+  height: 27px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
   float: left;
@@ -129,7 +129,7 @@ form {
 
     .main-menu a {
       display: inline-block;
-      padding: 3px 2.5px;
+      padding: 5px 2.5px;
       background: #008899;
       color: white;
       text-decoration: none;
@@ -954,7 +954,10 @@ body.my-papers-page {
   background: #f3f6fa !important;
   color: #333333 !important;
 }
-
+.paper-card{
+  border: 1px solid transparent;
+  transition: border-coler 0.2s, box-shadow 0.2s, transform 0.2s;
+}
 .my-paper-empty h2 {
   color: #333333 !important;
 }
@@ -1018,7 +1021,967 @@ body.my-papers-page {
   box-sizing: border-box;
 }
 
+/* .index-page .search-form button {
+  flex-shrink: 0;
+  margin: 0;
+  gap: 35px;
+  flex-wrap: wrap;
+  padding: 15px 0;
+  border-top: 1px solid #edf1f5;
+  border-bottom: 1px solid #edf1f5;
+} */
+
+.approval-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #34495e;
+  font-size: 14px;
+}
+
+.detail-label {
+  color: #8293a5;
+  font-size: 12px;
+}
+
+.approval-abstract {
+  margin: 22px 0;
+  padding: 18px;
+  background: #f8fbff;
+  border-radius: 10px;
+}
+
+.approval-abstract h3 {
+  margin: 0 0 10px;
+  color: #34495e;
+  font-size: 15px;
+}
+
+.approval-abstract p {
+  margin: 0;
+  color: #52677c;
+  font-size: 14px;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.approval-button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: #2878c8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.approval-button:hover {
+  background: #1b5b9b;
+  transform: translateY(-2px);
+}
+
+.approval-empty {
+  background: white;
+  padding: 55px 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 6px 22px rgba(40, 100, 160, 0.10);
+}
+
+.empty-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #e3f5eb;
+  color: #269b62;
+  font-size: 30px;
+}
+
+.approval-empty h2 {
+  color: #34495e;
+  font-size: 19px;
+}
+
+.approval-empty p {
+  color: #8293a5;
+  font-size: 14px;
+}
+
+.approval-home {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.approval-home a {
+  color: #2878c8;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.approval-home a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .approval-card {
+    padding: 22px 18px;
+  }
+
+  .approval-header h1 {
+    font-size: 25px;
+  }
+
+  .approval-card h2 {
+    font-size: 19px;
+  }
+
+  .approval-details {
+    gap: 20px;
+  }
+}
+
+.approval-files {
+  margin-top: 20px;
+  padding: 18px;
+  background: #f4f8fc;
+  border-radius: 12px;
+}
+
+.approval-files h3 {
+  margin-top: 0;
+  color: #315b85;
+}
+
+.approval-file {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  margin-top: 8px;
+  background: white;
+  border: 1px solid #dce7f2;
+  border-radius: 8px;
+}
+
+.approval-file a {
+  color: #2878c7;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.approval-file a:hover {
+  text-decoration: underline;
+}
+
+/* 承認・却下ボタン */
+.approval-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+.approval-actions form {
+  flex: 1;
+}
+
+.approval-actions button {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 却下ボタン */
+.reject-button {
+  background: #fce8e8;
+  color: #c0392b;
+  border: 1px solid #e8baba !important;
+}
+
+.reject-button:hover {
+  background: #f7d5d5;
+}
+
+/* 却下理由の入力欄 */
+.reject-form {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.reject-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 160px;
+  padding: 14px;
+  margin-top: 10px;
+  box-sizing: border-box;
+
+  font-size: 16px;
+  line-height: 1.6;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+
+  resize: vertical;
+}
+
+/* 入力欄にフォーカスしたとき */
+.reject-form textarea:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 4px rgba(74, 144, 226, 0.3);
+}
+
+/* 提出履歴画面だけに適用 */
+body.my-papers-page {
+  display: block;
+  background: #ffffff;
+  color: #333333;
+}
+
+.my-papers-container {
+  color: #333333;
+}
+
+.my-papers-header h1 {
+  color: #222222 !important;
+}
+
+.my-papers-header p {
+  color: #666666 !important;
+}
+
+/* 論文がない場合の表示 */
+.my-paper-empty {
+  background: #f3f6fa !important;
+  color: #333333 !important;
+}
+
+.my-paper-empty h2 {
+  color: #333333 !important;
+}
+
+.my-paper-empty p {
+  color: #666666 !important;
+}
+
+/* トップページへのリンク */
+.my-papers-home a {
+  color: #3978c5 !important;
+}
+
+.my-papers-home a:hover {
+  color: #245a9b !important;
+}
+
+/* 検索結果画面の検索バー */
+.search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+
+.search-form input {
+  flex: 1;
+  width: auto;
+  max-width: 600px;
+  min-width: 0;
+  margin: 0;
+}
+
+.search-form button {
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  body {
+    padding-top: 0;
+  }
+
+  .header {
+    position: sticky;
+    padding: 8px 10px;
+  }
+}
+
+/* 青・緑・赤のアクセントを使った共通テーマ */
+
+/* こんなんいらん */
+/* body,
+body.my-papers-page {
+  background-color: var(--school-paper);
+  color: var(--school-ink);
+}
+
+.main,
+.main2,
+.main3 {
+  color: var(--school-ink);
+}
+
+.sub {
+  color: var(--school-red);
+}
+
+.search-form button {
+  border: none;
+  background-color: var(--school-blue);
+  color: white;
+}
+
+.search-form button:hover {
+  background-color: var(--school-blue-dark);
+}
+
+.login-page,
+.register-page,
+.submit-page,
+.approval-page {
+  background: linear-gradient(135deg, var(--school-blue-wash), var(--school-green-wash), var(--school-paper));
+}
+
+.login-card,
+.register-card,
+.submit-card,
+.approval-card,
+.approval-empty {
+  background-color: var(--school-surface);
+  box-shadow: 0 8px 30px rgba(38, 76, 99, 0.12);
+}
+
+.login-card h1,
+.register-card h1,
+.submit-card h1,
+.approval-header h1,
+.approval-card h2 {
+  color: var(--school-ink);
+}
+
+.login-description,
+.register-description,
+.submit-description,
+.approval-header p,
+.approval-empty p,
+.login-footer,
+.register-footer,
+.submit-footer {
+  color: var(--school-muted);
+}
+
+.login-logo,
+.login-submit,
+.submit-button {
+  background-color: var(--school-blue);
+}
+
+.login-submit:hover,
+.submit-button:hover {
+  background-color: var(--school-blue-dark);
+}
+
+.register-submit,
+.approval-button {
+  background-color: var(--school-green);
+}
+
+.register-submit:hover,
+.approval-button:hover {
+  background-color: var(--school-green-dark);
+}
+
+.random-button {
+  background-color: var(--school-red);
+}
+
+.random-button:hover {
+  background-color: var(--school-red-dark);
+}
+
+.login-home-link a,
+.submit-home-link a,
+.my-papers-home a {
+  color: var(--school-blue-dark) !important;
+}
+
+.register-home-link a,
+.approval-home a,
+.approval-file a,
+.approval-files h3 {
+  color: var(--school-green-dark) !important;
+}
+
+.approval-count strong {
+  color: var(--school-red) !important;
+}
+
+.my-papers-home a:hover {
+  color: var(--school-blue) !important;
+}
+
+.reject-button {
+  background-color: var(--school-red-wash);
+  color: var(--school-red-dark);
+  border-color: #efc8ca !important;
+}
+
+.reject-button:hover {
+  background-color: #ffe3e1;
+}
+
+.login-field input,
+.register-field input,
+.submit-field input:not([type="file"]),
+.submit-field textarea,
+.reject-form textarea {
+  border-color: var(--school-border);
+  background-color: var(--school-surface);
+}
+
+.login-field input:focus,
+.register-field input:focus,
+.submit-field input:focus,
+.submit-field textarea:focus,
+.reject-form textarea:focus {
+  border-color: var(--school-blue);
+  box-shadow: 0 0 0 3px rgba(54, 127, 168, 0.16);
+}
+
+.approval-abstract,
+.my-paper-empty {
+  background-color: var(--school-blue-wash);
+}
+
+.approval-files,
+.file-box {
+  background-color: var(--school-green-wash);
+}
+
+.approval-abstract,
+.approval-file,
+.file-box {
+  border-color: var(--school-border);
+} */
+
+/* トップページの検索フォーム */
+.index-page .search-form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 700px;
+  margin: 24px auto 36px;
+  padding: 0 15px;
+  box-sizing: border-box;
+}
+.index-page .search-form input {
+  width: 300px;
+  max-width: 65%;
+  margin: 0;
+  box-sizing: border-box;
+}
+
 .index-page .search-form button {
   flex-shrink: 0;
   margin: 0;
+}
+
+/* Shared, calm blue-green styling for discovery and paper pages */
+.index-page,
+.search-results-page,
+.paper-detail-page {
+  color: #233f45;
+  background: #f2f7f6;
+}
+
+/* .index-page .header,
+.search-results-page .header,
+.paper-detail-page .header {
+  z-index: 10;
+  height: 56px;
+  box-sizing: border-box;
+  padding: 0 20px;
+  background: linear-gradient(110deg, #397f8d, #478b79);
+  box-shadow: 0 3px 14px rgba(32, 75, 78, 0.16);
+} */
+/* 
+.index-page .main-menu,
+.search-results-page .main-menu,
+.paper-detail-page .main-menu {
+  gap: 8px;
+} */
+/* 
+.index-page .main-menu a,
+.index-page .main-menu b,
+.search-results-page .main-menu a,
+.paper-detail-page .main-menu a {
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: transparent;
+  color: #ffffff; 
+}*/
+
+
+.index-page .main-menu a:hover,
+.search-results-page .main-menu a:hover,
+.paper-detail-page .main-menu a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  text-decoration: none;
+}
+
+.index-page .aiueo {
+  margin: 34px 0 24px;
+}
+
+.index-page .main,
+.index-page .sub {
+  color: #000;
+}
+/* 絶妙な見にくい色合いを止めてくれ */
+.index-page .discovery-area,
+.search-results-container,
+.paper-detail-container {
+  width: min(900px, 92%);
+  margin: 35px auto;
+}
+
+.index-page .discovery-section {
+  margin: 28px 0;
+  padding: 24px;
+  border: 1px solid #d5e5e3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgba(39, 86, 91, 0.08);
+}
+
+.index-page .discovery-section h2 {
+  color: #286d78;
+}
+
+.paper-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.index-page .paper-card {
+  margin: 14px 0;
+  padding: 18px;
+  border: 1px solid #dce9e6;
+  border-radius: 10px;
+  background: #f1f8f6;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.index-page .paper-card-link:hover .paper-card {
+  border-color: #9dc8c2;
+  box-shadow: 0 6px 18px rgba(39, 86, 91, 0.10);
+  transform: translateY(-2px);
+}
+
+.paper-card-link:focus-visible,
+.random-button:focus-visible,
+.search-result-main:focus-visible,
+.paper-detail-back:focus-visible {
+  outline: 3px solid #78b8b0;
+  outline-offset: 3px;
+}
+
+.index-page .paper-card h3 {
+  color: #285762;
+}
+
+.index-page .paper-meta {
+  color: #647a7d;
+}
+
+ .index-page .random-button/*,
+.index-page .search-form button,
+.search-results-page .search-form button */ { 
+  border: 0;
+  border-radius: 10px;
+  background: #008899;
+  color: #ffffff;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.index-page .random-button:hover,
+.index-page .search-form button:hover,
+.search-results-page .search-form button:hover {
+  background: #286b74;
+  transform: translateY(-1px);
+}
+
+.index-page .search-form input,
+.search-results-page .search-form input {
+  border: 1px solid #858585;
+  background: #ffffff;
+  color: #233f45;
+}
+
+.index-page .search-form input {
+  width: 500px;
+  max-width: 75%;
+}
+
+.index-page .search-form input:focus,
+.search-results-page .search-form input:focus {
+  border-color: #5a9a9a;
+  box-shadow: 0 0 0 3px rgba(67, 139, 121, 0.15);
+}
+
+.search-results-header h1,
+.paper-detail h1 {
+  color: #285762;
+}
+
+.search-results-header p,
+.search-result-meta,
+.paper-detail-meta {
+  color: #647a7d;
+}
+
+.search-results-list {
+  display: grid;
+  gap: 16px;
+}
+
+.search-result-card,
+.paper-detail {
+  padding: 22px;
+  border: 1px solid #d5e5e3;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(39, 86, 91, 0.07);
+}
+
+.search-result-main {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.search-result-main h2,
+.paper-detail h2 {
+  color: #286d78;
+}
+
+.search-result-abstract,
+.paper-detail-abstract p {
+  color: #435d60;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.search-result-open,
+.search-results-home,
+.paper-detail-back,
+.paper-detail-files a {
+  color: #327b84;
+}
+
+.search-result-files {
+  margin: 16px 0 0;
+  padding: 14px 14px 14px 34px;
+  border-radius: 9px;
+  background: #f1f8f6;
+}
+
+.paper-detail-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e4eeec;
+}
+
+.paper-detail-meta div {
+  min-width: 120px;
+}
+
+.paper-detail-meta dt {
+  color: #718589;
+  font-size: 0.85rem;
+}
+
+.paper-detail-meta dd {
+  margin: 4px 0 0;
+  color: #304d52;
+}
+
+.paper-detail-files {
+  margin-top: 24px;
+  padding: 18px;
+  border-radius: 10px;
+  background: #f1f8f6;
+}
+
+.paper-detail-files ul {
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+
+.paper-detail-files a {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+  .index-page,
+  .search-results-page,
+  .paper-detail-page {
+    padding-top: 0;
+  }
+/* 
+  .index-page .header,
+  .search-results-page .header,
+  .paper-detail-page .header {
+    height: auto;
+    min-height: 56px;
+    padding: 8px 10px;
+  } */
+
+  .index-page .main-menu,
+  .search-results-page .main-menu,
+  .paper-detail-page .main-menu {
+    justify-content: flex-start;
+  }
+
+  .index-page .search-form input {
+    width: 500px;
+    max-width: 75%;
+  }
+
+  .index-page .discovery-section,
+  .search-result-card,
+  .paper-detail {
+    padding: 18px;
+  }
+}
+
+/* Login and registration screens share the discovery page palette */
+.login-page,
+.register-page {
+  margin: 0;
+  padding: 24px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(108, 174, 160, 0.16), transparent 42%),
+    linear-gradient(135deg, #edf5f3, #f7faf9 58%, #eaf3f2);
+  color: #233f45;
+}
+
+.login-container,
+.register-container {
+  max-width: 460px;
+}
+
+.login-card,
+.register-card {
+  padding: 40px 35px;
+  border: 1px solid #d5e5e3;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgba(39, 86, 91, 0.10);
+}
+
+.login-card h1,
+.register-card h1 {
+  color: #285762;
+}
+
+.login-description,
+.register-description {
+  color: #718589;
+}
+
+.login-field label,
+.register-field label {
+  color: #304d52;
+}
+
+.login-field input,
+.register-field input {
+  border-color: #c9dcda;
+  border-radius: 8px;
+  background: #f7fbfa;
+  color: #233f45;
+}
+
+.login-field input:focus,
+.register-field input:focus {
+  border-color: #5a9a9a;
+  box-shadow: 0 0 0 3px rgba(67, 139, 121, 0.15);
+}
+
+.login-submit,
+.register-submit {
+  border-radius: 8px;
+  background: #347f8a;
+}
+
+.login-submit:hover,
+.register-submit:hover {
+  background: #286b74;
+}
+
+.login-home-link a,
+.register-home-link a {
+  color: #327b84;
+}
+
+.login-footer,
+.register-footer {
+  color: #718589;
+}
+
+.login-submit:focus-visible,
+.register-submit:focus-visible,
+.login-home-link a:focus-visible,
+.register-home-link a:focus-visible {
+  outline: 3px solid #78b8b0;
+  outline-offset: 3px;
+}
+
+/* Make search results follow the same spacing and card treatment as discovery */
+.search-results-container {
+  max-width: 920px;
+  margin-top: 40px;
+}
+
+.search-results-header {
+  margin-bottom: 20px;
+  padding: 22px 24px;
+  border: 1px solid #d5e5e3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 26px rgba(39, 86, 91, 0.08);
+}
+
+.search-results-header h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4vw, 32px);
+}
+
+.search-results-header p {
+  margin: 0;
+}
+
+.search-results-header strong {
+  display: inline-block;
+  min-width: 1.8em;
+  margin: 0 3px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #e8f3f0;
+  color: #327b72;
+  text-align: center;
+}
+
+.search-results-page .search-form {
+  max-width: 760px;
+  margin: 20px auto 28px;
+}
+
+.search-result-card {
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+
+.search-result-card:hover {
+  border-color: #9dc8c2;
+  box-shadow: 0 9px 24px rgba(39, 86, 91, 0.11);
+  transform: translateY(-2px);
+}
+
+.search-result-main h2 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+}
+
+.search-result-meta {
+  margin: 0 0 12px;
+  font-size: 0.92rem;
+}
+
+.search-result-abstract {
+  margin: 0 0 14px;
+}
+
+.search-result-open {
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.search-result-files {
+  color: #536d70;
+}
+
+.search-result-files a {
+  color: #327b84;
+  overflow-wrap: anywhere;
+}
+
+.search-results-empty {
+  margin: 0;
+  padding: 30px 22px;
+  border: 1px solid #d5e5e3;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #647a7d;
+  text-align: center;
+}
+
+.search-results-home {
+  display: inline-block;
+  margin-top: 24px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.search-results-home:hover,
+.paper-detail-back:hover {
+  color: #245e66;
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .login-page,
+  .register-page {
+    padding: 16px;
+  }
+
+  .login-card,
+  .register-card {
+    padding: 30px 22px;
+  }
+
+  .search-results-container {
+    margin-top: 24px;
+  }
+
+  .search-results-header {
+    padding: 18px;
+  }
 }

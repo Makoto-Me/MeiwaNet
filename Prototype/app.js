@@ -36,6 +36,15 @@ app.use(session({
   }
 }));
 
+// ログイン中のユーザー情報をEJSで使えるようにする
+app.use((req, res, next) => {
+  res.locals.currentUser = req.session.user || null;
+  next();
+});
+
+app.use('/', searchRoutes);
+app.use('/users', userRoutes);
+
 // 論文データ・添付ファイルはログイン済みの利用者だけに配信
 app.use(
   '/contentdata',
@@ -140,6 +149,49 @@ app.get('/papers/random', (req, res) => {
   } catch (error) {
     console.error('ランダム論文の取得エラー:', error);
     res.status(500).send('ランダム論文の取得に失敗しました');
+  }
+});
+
+// 公開済み論文の詳細
+app.get('/papers/:id', (req, res) => {
+  try {
+    const paper = getApprovedPapers().find(
+      item => String(item.id) === req.params.id
+    );
+
+    if (!paper) {
+      return res.status(404).send('公開された論文が見つかりません');
+    }
+
+    const contentRoot = path.resolve(path.dirname(paperDataPath));
+    const paperDirectory = path.resolve(contentRoot, String(paper.id));
+
+    if (!paperDirectory.startsWith(contentRoot + path.sep)) {
+      return res.status(404).send('公開された論文が見つかりません');
+    }
+
+    const fileNames = new Map(
+      (Array.isArray(paper.files) ? paper.files : [])
+        .filter(file =>
+          file && typeof file.storedName === 'string'
+        )
+        .map(file => [file.storedName, file.originalName])
+    );
+
+    // Older records may not store attachment metadata, so use the published directory.
+    const files = fs.existsSync(paperDirectory)
+      ? fs.readdirSync(paperDirectory, { withFileTypes: true })
+        .filter(entry => entry.isFile())
+        .map(entry => ({
+          storedName: entry.name,
+          originalName: fileNames.get(entry.name) || entry.name
+        }))
+      : [];
+
+    res.render('paper/detail', { paper, files });
+  } catch (error) {
+    console.error('論文詳細の表示エラー:', error);
+    res.status(500).send('論文詳細の表示に失敗しました');
   }
 });
 
