@@ -1,85 +1,71 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %> | 明和中学校の結び</title>
-  <link rel="stylesheet" href="/css/style.css">
-</head>
-<body class="search-results-page">
-  <div class="header">
+<meta charset="UTF-8">
+<link rel="stylesheet" href="/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Hachi+Maru+Pop&display=swap" rel="stylesheet">
+
+<div class="header">
     <nav class="main-menu">
       <% if (!currentUser) { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/register">生徒登録</a>
-      <% } else if (currentUser.role === 'student') { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/register">生徒登録</a>
-        <a href="/papers/submit">論文提出</a>
-        <a href="/papers/my-papers">提出履歴</a>
-      <% } else if (currentUser.role === 'teacher') { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/teacher/applications">生徒のアカウント申請一覧</a>
-        <a href="/papers/applications">論文承認</a>
-      <% } else if (currentUser.role === 'admin') { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/admin/teachers">先生アカウント作成</a>
-      <% } %>
+    <!-- 未ログイン -->
+    <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/register">生徒登録</a>
+
+  <% } else if (currentUser.role === 'student') { %>
+    <!-- 生徒 -->
+     <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/register">生徒登録</a>
+    <a href="/papers/submit">論文提出</a>
+    <a href="/papers/my-papers">提出履歴</a>
+
+  <% } else if (currentUser.role === 'teacher') { %>
+    <!-- 先生 -->
+     <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/teacher/applications">生徒のアカウント申請一覧</a>
+    <a href="/papers/applications">論文承認</a>
+
+  <% } else if (currentUser.role === 'admin') { %>
+    <!-- 管理者 -->
+     <a href="/api/users/login">ログイン</a>
+    <a href="/api/users/admin/teachers">先生アカウント作成</a>
+  <% } %>
+      
     </nav>
-  </div>
+</div>
+<div class="mama">
+   <p style="text-align:center;">「<%= keyword %>」の検索結果: <%= results.length %>件</p>
+</div>
 
-  <main class="search-results-container">
-    <header class="search-results-header">
-      <h1>検索結果</h1>
-      <p>「<%= keyword %>」に一致する論文 <strong><%= results.length %></strong> 件</p>
-    </header>
+<form action="/search" method="get">
+  <input type="text" name="q" placeholder="論文を検索" value="<%= keyword %>">
+  <button>検索</button>
+</form>
 
-    <form action="/search" method="get" class="search-form">
-      <input
-        type="text"
-        name="q"
-        placeholder="論文を検索"
-        value="<%= keyword %>"
-      >
-      <button type="submit">検索</button>
-    </form>
+<div class="results">
+  <% if (results.length === 0) 
+  { %>
+    <p style="text-align:center;">該当する論文が見つかりませんでした。</p>
+  <% } 
+  
+  else { %>
+    <ul style="max-width:700px; margin:0 auto; list-style:none; padding:0;">
+      <% results.forEach(function(paper) { %>
+        <li style="border:1px solid #ddd; border-radius:10px; padding:16px; margin-bottom:12px;">
+          <h3 style="margin:0 0 8px 0; font-family: Meiryo UI;"><%= paper.title %></h3>
+          <p style="margin:0 0 8px 0; color:#555;"><%= paper.journal %>（<%= paper.year %>年）</p>
+          <p style="margin:0;"><%= paper.abstract %></p>
+          <% paper.files.forEach(function(file) { %>
+          <a href="/contentdata/<%= paper.id %>/<%= file %>" target="_blank"><%= file %></a><br><% }); %>
 
-    <section class="search-results-list" aria-label="論文の検索結果">
-      <% if (results.length === 0) { %>
-        <p class="search-results-empty">該当する論文が見つかりませんでした。</p>
-      <% } else { %>
-        <% results.forEach(function(paper) { %>
-          <article class="search-result-card">
-            <a class="search-result-main" href="/papers/<%= encodeURIComponent(paper.id) %>">
-              <h2><%= paper.title %></h2>
-              <p class="search-result-meta">
-                <%= paper.journal || '掲載元未登録' %>（<%= paper.year || '不明' %>年）
-              </p>
-              <p class="search-result-abstract">
-                <%= paper.abstract || '概要は登録されていません。' %>
-              </p>
-              <span class="search-result-open">論文の詳細を見る</span>
-            </a>
+        </li>
+      <% }); %>
+    </ul>
+  <% } %>
+</div>
 
-            <% if (paper.files && paper.files.length > 0) { %>
-              <ul class="search-result-files" aria-label="添付ファイル">
-                <% paper.files.forEach(function(file) { %>
-                  <li>
-                    <a
-                      href="/contentdata/<%= encodeURIComponent(paper.id) %>/<%= encodeURIComponent(file) %>"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >添付ファイル：<%= file %></a>
-                  </li>
-                <% }); %>
-              </ul>
-            <% } %>
-          </article>
-        <% }); %>
-      <% } %>
-    </section>
 
-    <a class="search-results-home" href="/">トップページへ戻る</a>
-  </main>
-</body>
+<div class="back-to-home">
+  <a href="/">🏠 タイトル画面へ戻る</a>
+</div>
+
 </html>
