@@ -1,5 +1,19 @@
 :root {
   color-scheme: light;
+  --school-ink: #263b4d;
+  --school-blue: #32779f;
+  --school-blue-dark: #285e7d;
+  --school-green: #347c61;
+  --school-green-dark: #2b654f;
+  --school-red: #b84554;
+  --school-red-dark: #963743;
+  --school-paper: #f4f9fc;
+  --school-surface: #ffffff;
+  --school-blue-wash: #eaf4fa;
+  --school-green-wash: #eaf6ef;
+  --school-red-wash: #fff0ef;
+  --school-border: #d7e5ec;
+  --school-muted: #617685;
 }
 
 .main {
@@ -86,22 +100,24 @@ button {
   position: fixed;
   top: 0;
   left: 0;
-  height: 25px;
+  min-height: 56px;
   width: 100%;
   box-shadow: 0 0 10px #dddddd;
   float: left;
-  line-height: 18px;
+  line-height: 20px;
   color: white;
   display: flex;
   align-items: center;
   gap: 0px; /* リンク間隔 */
+  box-sizing: border-box;
 }
 
 
 
 body{
-  background-color: white;
-  padding-top: 60px;
+  background-color: var(--school-paper);
+  color: var(--school-ink);
+  padding-top: 72px;
 }
 input:focus {
     outline: none;
@@ -115,37 +131,39 @@ form {
       display: flex;
       justify-content: left;
       gap: 16px;
-      padding: 2px;
-      background: #008899;
+      padding: 8px 16px;
+      background: linear-gradient(110deg, var(--school-blue-dark), var(--school-green-dark));
 }
 
 .main-menu {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.1px;
+      justify-content: flex-start;
+      gap: 4px;
       margin: 0;
     }
 
     .main-menu a {
       display: inline-block;
-      padding: 3px 2.5px;
-      background: #008899;
+      padding: 7px 10px;
+      background: transparent;
       color: white;
       text-decoration: none;
+      border-radius: 6px;
     }
     .main-menu b {
       display: inline-block;
-      padding: 3px 2.5px;
-      background: #008899;
+      padding: 7px 10px;
+      background: transparent;
       color: white;
       text-decoration: none;
       font-size: 16px;
       font-family: "Shippori Mincho", serif;
       font-weight: 700;
+      border-radius: 6px;
     }
     .main-menu a:hover {
-      background: #006e7c;
+      background: var(--school-green);
 }
 
 
@@ -998,6 +1016,173 @@ body.my-papers-page {
   margin: 0;
 }
 
+@media (max-width: 700px) {
+  body {
+    padding-top: 0;
+  }
+
+  .header {
+    position: sticky;
+    padding: 8px 10px;
+  }
+}
+
+/* 青・緑・赤のアクセントを使った共通テーマ */
+body,
+body.my-papers-page {
+  background-color: var(--school-paper);
+  color: var(--school-ink);
+}
+
+.main,
+.main2,
+.main3 {
+  color: var(--school-ink);
+}
+
+.sub {
+  color: var(--school-red);
+}
+
+.search-form button {
+  border: none;
+  background-color: var(--school-blue);
+  color: white;
+}
+
+.search-form button:hover {
+  background-color: var(--school-blue-dark);
+}
+
+.login-page,
+.register-page,
+.submit-page,
+.approval-page {
+  background: linear-gradient(135deg, var(--school-blue-wash), var(--school-green-wash), var(--school-paper));
+}
+
+.login-card,
+.register-card,
+.submit-card,
+.approval-card,
+.approval-empty {
+  background-color: var(--school-surface);
+  box-shadow: 0 8px 30px rgba(38, 76, 99, 0.12);
+}
+
+.login-card h1,
+.register-card h1,
+.submit-card h1,
+.approval-header h1,
+.approval-card h2 {
+  color: var(--school-ink);
+}
+
+.login-description,
+.register-description,
+.submit-description,
+.approval-header p,
+.approval-empty p,
+.login-footer,
+.register-footer,
+.submit-footer {
+  color: var(--school-muted);
+}
+
+.login-logo,
+.login-submit,
+.submit-button {
+  background-color: var(--school-blue);
+}
+
+.login-submit:hover,
+.submit-button:hover {
+  background-color: var(--school-blue-dark);
+}
+
+.register-submit,
+.approval-button {
+  background-color: var(--school-green);
+}
+
+.register-submit:hover,
+.approval-button:hover {
+  background-color: var(--school-green-dark);
+}
+
+.random-button {
+  background-color: var(--school-red);
+}
+
+.random-button:hover {
+  background-color: var(--school-red-dark);
+}
+
+.login-home-link a,
+.submit-home-link a,
+.my-papers-home a {
+  color: var(--school-blue-dark) !important;
+}
+
+.register-home-link a,
+.approval-home a,
+.approval-file a,
+.approval-files h3 {
+  color: var(--school-green-dark) !important;
+}
+
+.approval-count strong {
+  color: var(--school-red) !important;
+}
+
+.my-papers-home a:hover {
+  color: var(--school-blue) !important;
+}
+
+.reject-button {
+  background-color: var(--school-red-wash);
+  color: var(--school-red-dark);
+  border-color: #efc8ca !important;
+}
+
+.reject-button:hover {
+  background-color: #ffe3e1;
+}
+
+.login-field input,
+.register-field input,
+.submit-field input:not([type="file"]),
+.submit-field textarea,
+.reject-form textarea {
+  border-color: var(--school-border);
+  background-color: var(--school-surface);
+}
+
+.login-field input:focus,
+.register-field input:focus,
+.submit-field input:focus,
+.submit-field textarea:focus,
+.reject-form textarea:focus {
+  border-color: var(--school-blue);
+  box-shadow: 0 0 0 3px rgba(54, 127, 168, 0.16);
+}
+
+.approval-abstract,
+.my-paper-empty {
+  background-color: var(--school-blue-wash);
+}
+
+.approval-files,
+.file-box {
+  background-color: var(--school-green-wash);
+}
+
+.approval-abstract,
+.approval-file,
+.file-box {
+  border-color: var(--school-border);
+}
+
 /* トップページの検索フォーム */
 .index-page .search-form {
   display: flex;
@@ -1012,8 +1197,8 @@ body.my-papers-page {
 }
 
 .index-page .search-form input {
-  width: 300px;
-  max-width: 65%;
+  width: 500px;
+  max-width: 75%;
   margin: 0;
   box-sizing: border-box;
 }
