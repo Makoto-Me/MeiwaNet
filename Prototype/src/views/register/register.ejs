@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>アカウント登録 | 明和中学校の結び</title>
+  <title>アカウント登録 | SNAPSE</title>
 
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -13,10 +13,10 @@
   <main class="register-container">
 
     <div class="register-card">
-
+      <%- include('../partials/snapse-logo') %>
       <h1>アカウント登録</h1>
       <p class="register-description">
-        明和中学校の結びへようこそ
+        SNAPSE 探究論文ライブラリへようこそ
       </p>
 
       <form action="/api/users/register" method="POST" class="register-form">
@@ -67,7 +67,7 @@
     </div>
 
     <p class="register-footer">
-      ～ 新たな出会いを ～
+      探究との出会いを、ここから。
     </p>
 
   </main>

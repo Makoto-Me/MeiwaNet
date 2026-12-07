@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= title %> | 明和中学校の結び</title>
+  <title><%= title %> | SNAPSE</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="search-results-page">
   <div class="header">
     <nav class="main-menu">
+      <a class="site-nav-brand" href="/" aria-label="SNAPSE ホーム">SNAPSE</a>
       <% if (!currentUser) { %>
         <a href="/api/users/login">ログイン</a>
         <a href="/api/users/register">生徒登録</a>

@@ -60,6 +60,14 @@ app.use(
 // CSSや画面用画像など、通常の公開ファイル
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.get('/images/snapse-logo.png', (req, res, next) => {
+  res.sendFile(path.join(__dirname, '..', 'Designer.png'), error => {
+    if (error) {
+      next(error);
+    }
+  });
+});
+
 // ログイン・生徒登録はログイン前でも利用できる
 app.use((req, res, next) => {
   const publicPaths = [
@@ -115,7 +123,7 @@ function renderHome(res, randomPaper = null) {
     const approvedPapers = getApprovedPapers();
 
     res.render('search/index', {
-      title: '明附中の論文置き場',
+      title: 'SNAPSE | 探究論文ライブラリ',
       recentPapers: approvedPapers.slice(0, 5),
       randomPaper
     });

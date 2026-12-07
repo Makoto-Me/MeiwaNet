@@ -1,5 +1,16 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap");
+
 :root {
   color-scheme: light;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 500;
 }
 
 .main {
@@ -8,7 +19,7 @@
 }
 
 .aiueo {
-    font-family: "Klee One", cursive;
+    font-family: "Noto Sans JP", sans-serif;
   font-weight: 600;
   font-style: normal;
 }
@@ -24,14 +35,14 @@
 .test{
   color: #000000;
   font-size: 60px; 
-  font-family: "DotGothic16", sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   font-weight: 450;
   font-style: normal;
 }
 .sub {
     color: black;
     font-size: 40px;
-    font-family: "Shippori Mincho", serif;
+    font-family: "Noto Sans JP", sans-serif;
     font-weight: 500;
     font-style: normal;
 }
@@ -141,7 +152,7 @@ form {
       color: white;
       text-decoration: none;
       font-size: 16px;
-      font-family: "Shippori Mincho", serif;
+      font-family: "Noto Sans JP", sans-serif;
       font-weight: 700;
     }
     .main-menu a:hover {
@@ -218,7 +229,7 @@ body{
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   box-sizing: border-box;
 }
 
@@ -358,7 +369,7 @@ body{
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   box-sizing: border-box;
 }
 
@@ -484,7 +495,7 @@ body{
   display: flex;
   justify-content: center;
   align-items: center;
-  font-family: sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   box-sizing: border-box;
 }
 
@@ -542,7 +553,7 @@ body{
   font-size: 15px;
   box-sizing: border-box;
   background-color: #f8fbff;
-  font-family: sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   transition: 0.2s;
 }
 
@@ -559,7 +570,7 @@ body{
 }
 
 .results{
-  font-family: "Shippori Mincho", serif;
+  font-family: "Noto Sans JP", sans-serif;
 }
 
 .file-box {
@@ -640,7 +651,7 @@ body{
   padding: 0;
   min-height: 100vh;
   background: linear-gradient(135deg, #e3f2fd, #f5f9ff);
-  font-family: sans-serif;
+  font-family: "Noto Sans JP", sans-serif;
   box-sizing: border-box;
 }
 
@@ -1984,5 +1995,259 @@ body.my-papers-page {
 
   .search-results-header {
     padding: 18px;
+  }
+}
+
+:root {
+  --snapse-navy: #172849;
+  --snapse-blue: #4b91e5;
+  --snapse-blue-dark: #3473bf;
+  --snapse-green: #67a978;
+  --snapse-coral: #e87470;
+  --snapse-paper: #f3f7fc;
+  --snapse-surface: #ffffff;
+  --snapse-text: #263650;
+  --snapse-muted: #6d7b91;
+  --snapse-border: #dce5f1;
+}
+
+.index-page,
+.search-results-page,
+.paper-detail-page,
+.login-page,
+.register-page,
+.submit-page,
+.approval-page {
+  color: var(--snapse-text);
+  background: var(--snapse-paper);
+}
+
+.index-page {
+  padding-top: 68px;
+}
+
+.index-page .header,
+.search-results-page .header,
+.paper-detail-page .header {
+  background: linear-gradient(110deg, #172849, #285487 72%, #39756f);
+  box-shadow: 0 3px 14px rgba(23, 40, 73, 0.18);
+}
+
+.index-page .header {
+  z-index: 10;
+  min-height: 68px;
+  height: auto;
+  padding: 10px 18px;
+  box-sizing: border-box;
+}
+
+.index-page .main-menu {
+  gap: 8px;
+  align-items: center;
+}
+
+.index-page .main-menu a,
+.index-page .main-menu b,
+.search-results-page .main-menu a,
+.paper-detail-page .main-menu a {
+  color: #ffffff;
+}
+
+.index-page .main-menu a,
+.index-page .main-menu b {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.site-nav-brand {
+  margin-right: 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.index-page .site-brand {
+  margin: 10px 0 6px;
+}
+
+.site-brand-logo {
+  display: block;
+  width: min(360px, 88vw);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+  line-height: 0;
+}
+
+.site-brand-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 18px;
+}
+
+.index-page .site-brand-logo {
+  margin-bottom: 0;
+}
+
+.login-card .site-brand-image,
+.register-card .site-brand-image {
+  width: min(230px, 75vw);
+}
+
+.site-tagline {
+  margin: 12px 0 0;
+  color: var(--snapse-muted);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.index-page .discovery-section,
+.search-results-header,
+.search-result-card,
+.paper-detail,
+.login-card,
+.register-card,
+.approval-card {
+  border-color: var(--snapse-border);
+  background: var(--snapse-surface);
+  box-shadow: 0 8px 26px rgba(37, 67, 110, 0.08);
+}
+
+.index-page .discovery-section h2,
+.search-results-header h1,
+.search-result-main h2,
+.paper-detail h1,
+.paper-detail h2,
+.login-card h1,
+.register-card h1 {
+  color: var(--snapse-navy);
+}
+
+.index-page .paper-card {
+  border-color: #e1eaf4;
+  background: #f5f8fd;
+}
+
+.index-page .paper-card h3 {
+  color: #315d8a;
+}
+
+.index-page .paper-meta,
+.search-results-header p,
+.search-result-meta,
+.paper-detail-meta,
+.login-description,
+.register-description,
+.login-footer,
+.register-footer {
+  color: var(--snapse-muted);
+}
+
+.index-page .search-form button,
+.search-results-page .search-form button,
+.login-submit,
+.register-submit,
+.submit-button,
+.approval-button {
+  border-color: transparent;
+  background: var(--snapse-blue);
+  color: #ffffff;
+}
+
+.index-page .search-form button:hover,
+.search-results-page .search-form button:hover,
+.login-submit:hover,
+.register-submit:hover,
+.submit-button:hover,
+.approval-button:hover {
+  background: var(--snapse-blue-dark);
+}
+
+.index-page .random-button {
+  background: var(--snapse-green);
+}
+
+.index-page .random-button:hover {
+  background: #518d62;
+}
+
+.index-page .search-form input,
+.search-results-page .search-form input,
+.login-field input,
+.register-field input {
+  border-color: var(--snapse-border);
+  background: #ffffff;
+  color: var(--snapse-text);
+}
+
+.index-page .search-form input:focus,
+.search-results-page .search-form input:focus,
+.login-field input:focus,
+.register-field input:focus {
+  border-color: var(--snapse-blue);
+  box-shadow: 0 0 0 3px rgba(75, 145, 229, 0.16);
+}
+
+.search-results-header strong {
+  background: #fff0ef;
+  color: var(--snapse-coral);
+}
+
+.search-result-open,
+.search-results-home,
+.paper-detail-back,
+.paper-detail-files a,
+.search-result-files a,
+.login-home-link a,
+.register-home-link a {
+  color: var(--snapse-blue-dark);
+}
+
+.search-result-files,
+.paper-detail-files {
+  background: #f0f7f2;
+}
+
+.search-results-empty {
+  border-color: var(--snapse-border);
+  background: var(--snapse-surface);
+  color: var(--snapse-muted);
+}
+
+.login-page,
+.register-page {
+  background:
+    radial-gradient(ellipse at 12% 10%, rgba(103, 169, 120, 0.13), transparent 42%),
+    linear-gradient(135deg, #edf3fb, #f8fafd 58%, #edf5f2);
+}
+
+.site-brand-logo:focus-visible,
+.site-nav-brand:focus-visible {
+  outline: 3px solid var(--snapse-coral);
+  outline-offset: 4px;
+}
+
+@media (max-width: 480px) {
+  .site-brand-logo {
+    width: min(280px, 82vw);
+  }
+
+  .site-tagline {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .index-page {
+    padding-top: 0;
+  }
+
+  .index-page .header {
+    padding: 8px 10px;
   }
 }
