@@ -109,7 +109,8 @@
         "size": 32034
       }
     ],
-    "approved": false,
-    "submittedBy": 1
+    "approved": true,
+    "submittedBy": 1,
+    "approvedAt": "2026-12-07T10:11:11.998Z"
   }
 ]
