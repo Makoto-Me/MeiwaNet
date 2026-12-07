@@ -7,9 +7,14 @@
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="search-results-page">
+    <div class="aiueo site-brand">
+      <h1 class="site-brand-logo">
+        <%- include('../partials/snapse-logo') %>
+      </h1>
+    </div>
+
   <div class="header">
     <nav class="main-menu">
-      <a class="site-nav-brand" href="/" aria-label="SNAPSE ホーム">SNAPSE</a>
       <% if (!currentUser) { %>
         <a href="/api/users/login">ログイン</a>
         <a href="/api/users/register">生徒登録</a>
@@ -26,15 +31,11 @@
         <a href="/api/users/login">ログイン</a>
         <a href="/api/users/admin/teachers">先生アカウント作成</a>
       <% } %>
+      <b>最終更新日：<script>document.write(document.lastModified);</script></b>
     </nav>
   </div>
 
   <main class="search-results-container">
-    <header class="search-results-header">
-      <h1>検索結果</h1>
-      <p>「<%= keyword %>」に一致する論文 <strong><%= results.length %></strong> 件</p>
-    </header>
-
     <form action="/search" method="get" class="search-form">
       <input
         type="text"
@@ -44,6 +45,11 @@
       >
       <button type="submit">検索</button>
     </form>
+
+    <header class="search-results-header">
+      <h1>検索結果</h1>
+      <p>「<%= keyword %>」に一致する論文 <strong><%= results.length %></strong> 件</p>
+    </header>
 
     <section class="search-results-list" aria-label="論文の検索結果">
       <% if (results.length === 0) { %>
