@@ -3,20 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>アカウント登録 | 明和中学校の結び</title>
+  <title>アカウント登録 | SNAPSE</title>
 
   <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body class="register-page">
+  <%
+    const availableResearchCategories =
+      typeof researchCategories === 'undefined'
+        ? [
+            '自然科学',
+            '情報・工学',
+            '医療・福祉',
+            '環境・生物',
+            '社会・地域',
+            '教育・心理',
+            '歴史・文化',
+            '芸術・デザイン',
+            '経済・国際'
+          ]
+        : researchCategories;
+    const availableOtherCategory =
+      typeof otherCategory === 'undefined' ? 'その他' : otherCategory;
+  %>
 
   <main class="register-container">
 
     <div class="register-card">
-
+      <%- include('../partials/snapse-logo') %>
       <h1>アカウント登録</h1>
       <p class="register-description">
-        明和中学校の結びへようこそ
+        SNAPSE 探究論文ライブラリへようこそ
       </p>
 
       <form action="/api/users/register" method="POST" class="register-form">
@@ -43,6 +61,40 @@
           >
         </div>
 
+        <fieldset class="register-research-fields">
+          <legend>探究分野（1つ以上選択）</legend>
+          <p>選んだ分野をもとに、マッチング候補を表示します。</p>
+          <div class="matching-fields-grid">
+            <% availableResearchCategories.forEach(function(field) { %>
+              <label class="matching-field-option">
+                <input type="checkbox" name="researchFields" value="<%= field %>">
+                <span><%= field %></span>
+              </label>
+            <% }); %>
+            <label class="matching-field-option">
+              <input
+                id="researchOtherCategory"
+                type="checkbox"
+                name="researchFields"
+                value="<%= availableOtherCategory %>"
+              >
+              <span><%= availableOtherCategory %></span>
+            </label>
+          </div>
+          <label class="matching-other-label" for="researchOtherField">
+            その他の分野
+          </label>
+          <input
+            id="researchOtherField"
+            class="matching-other-input"
+            type="text"
+            name="researchOther"
+            maxlength="80"
+            placeholder="例：地域の伝統文化"
+          >
+        </fieldset>
+        <p id="registerValidation" class="matching-error" role="alert" hidden></p>
+
         <div class="register-field">
           <label for="password">パスワード</label>
           <input
@@ -57,20 +109,44 @@
         <button type="submit" class="register-submit">
           登録する
         </button>
-
       </form>
 
-      <div class="register-home-link">
-        <a href="/">🏠 タイトル画面へ戻る</a>
+      <div class="register-login-link">
+        <span>アカウントをお持ちの方</span>
+        <a href="/api/users/login">ログイン</a>
       </div>
 
     </div>
 
-    <p class="register-footer">
-      ～ 新たな出会いを ～
-    </p>
-
   </main>
+
+  <script>
+    const registrationForm = document.querySelector('.register-form');
+    const researchCheckboxes = Array.from(
+      registrationForm.querySelectorAll('input[name="researchFields"]')
+    );
+    const otherCheckbox = document.getElementById('researchOtherCategory');
+    const otherField = document.getElementById('researchOtherField');
+    const validationMessage = document.getElementById('registerValidation');
+
+    registrationForm.addEventListener('submit', event => {
+      const hasSelection = researchCheckboxes.some(input => input.checked);
+      let message = '';
+
+      if (!hasSelection) {
+        message = '探究分野を1つ以上選択してください。';
+      } else if (otherCheckbox.checked && !otherField.value.trim()) {
+        message = '「その他」を選んだ場合は、分野を入力してください。';
+      }
+
+      validationMessage.textContent = message;
+      validationMessage.hidden = !message;
+      if (message) {
+        event.preventDefault();
+        (hasSelection ? otherField : researchCheckboxes[0]).focus();
+      }
+    });
+  </script>
 
 </body>
 </html>

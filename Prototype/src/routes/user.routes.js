@@ -2,6 +2,7 @@
 const express = require('express');
 const router = express.Router();
 const userController = require('../controllers/user.controller');
+const matchingService = require('../services/matching.service');
 
 console.log('user.routes.js を読み込みました');
 
@@ -20,7 +21,10 @@ function requireAdmin(req, res, next) {
 
 // 生徒の登録
 router.get('/register', (req, res) => {
-  res.render('register/register');
+  res.render('register/register', {
+    researchCategories: matchingService.RESEARCH_CATEGORIES,
+    otherCategory: matchingService.OTHER_CATEGORY
+  });
 });
 router.post('/register', userController.register);
 
@@ -29,6 +33,18 @@ router.get('/login', (req, res) => {
   res.render('login/login');
 });
 router.post('/login', userController.login);
+
+router.post('/logout', (req, res) => {
+  req.session.destroy(error => {
+    if (error) {
+      console.error('ログアウトエラー:', error);
+      return res.status(500).send('ログアウトできませんでした');
+    }
+
+    res.clearCookie('connect.sid');
+    res.redirect('/');
+  });
+});
 
 // 管理者専用：先生アカウント作成画面
 router.get('/admin/teachers', requireAdmin, (req, res) => {

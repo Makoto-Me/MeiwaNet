@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>探究マッチング | SNAPSE</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="matching-page">
+  <main class="matching-container">
+    <h1>探究マッチング</h1>
+    <p class="matching-intro">
+      探究分野が重なる仲間を見つけて、グループで情報を共有できます。
+    </p>
+    <p class="matching-intro">
+      グループは、共通分野の候補を1人以上選んでグループ名を入力し、
+      「選んだメンバーとグループを作成」を押すと作成されます。
+      作成後はグループ画面で投稿やファイル共有ができます。
+    </p>
+
+    <% if (errorMessage) { %>
+      <p class="matching-error" role="alert"><%= errorMessage %></p>
+    <% } %>
+
+    <section class="matching-panel">
+      <h2>共通する分野の仲間</h2>
+      <% if (researchFields.length === 0) { %>
+        <p>アカウント登録時に探究分野を設定すると、マッチング候補が表示されます。</p>
+      <% } else if (matches.length === 0) { %>
+        <p>現在、共通する分野を登録している生徒はいません。</p>
+      <% } else { %>
+        <form action="/matching/groups" method="post">
+          <label class="matching-group-name-label" for="matchingGroupName">
+            グループ名
+          </label>
+          <input
+            id="matchingGroupName"
+            class="matching-group-name"
+            type="text"
+            name="name"
+            maxlength="100"
+            required
+            placeholder="例：地域の水環境を考える会"
+          >
+          <div class="matching-candidate-list">
+            <% matches.forEach(function(match) { %>
+              <label class="matching-candidate">
+                <input type="checkbox" name="memberIds" value="<%= match.id %>">
+                <span class="matching-candidate-name"><%= match.name %></span>
+                <span class="matching-candidate-fields">
+                  共通分野：<%= match.matchedFields.join('、') %>
+                </span>
+              </label>
+            <% }); %>
+          </div>
+          <button class="matching-button" type="submit">
+            選んだメンバーとグループを作成
+          </button>
+        </form>
+      <% } %>
+    </section>
+
+    <section class="matching-panel">
+      <h2>参加中のグループ</h2>
+      <% if (groups.length === 0) { %>
+        <p>まだ参加しているグループはありません。</p>
+      <% } else { %>
+        <ul class="matching-group-list">
+          <% groups.forEach(function(group) { %>
+            <li>
+              <a href="/matching/groups/<%= group.id %>"><%= group.name %></a>
+              <span><%= group.member_count %>人・投稿<%= group.post_count %>件</span>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+
+    <p class="matching-home-link"><a href="/">トップページへ戻る</a></p>
+  </main>
+</body>
+</html>
