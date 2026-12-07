@@ -2,12 +2,22 @@ const crypto = require('crypto');
 const bcrypt = require('bcrypt');
 
 const db = require('../../database');
+const matchingService = require('./matching.service');
 
 // ユーザーを登録
 exports.createUser = async (userData) => {
 
-  // メールアドレスを小文字にする
-  const email = userData.email.toLowerCase();
+  const name = String(userData.name || '').trim();
+  const email = String(userData.email || '').trim().toLowerCase();
+  const password = userData.password;
+  const researchFields = matchingService.parseResearchFields(
+    userData.researchFields,
+    userData.researchOther
+  );
+
+  if (!name || !email || !password) {
+    throw new Error('名前、メールアドレス、パスワードを入力してください');
+  }
 
   // メールアドレスの重複チェック
   const exists = db.prepare(`
@@ -21,40 +31,42 @@ exports.createUser = async (userData) => {
   }
 
   // パスワードをハッシュ化
-  const passwordHash = await bcrypt.hash(userData.password, 12);
+  const passwordHash = await bcrypt.hash(password, 12);
 
-  // ユーザーを登録
-  const result = db.prepare(`
-    INSERT INTO users (
+  const create = db.transaction(() => {
+    const result = db.prepare(`
+      INSERT INTO users (
+        name,
+        email,
+        password_hash,
+        role,
+        approved
+      )
+      VALUES (?, ?, ?, ?, ?)
+    `).run(
       name,
       email,
-      password_hash,
-      role,
-      approved
-    )
-    VALUES (?, ?, ?, ?, ?)
-  `).run(
-    userData.name,
-    email,
-    passwordHash,
-    'student',
-    0
-  );
+      passwordHash,
+      'student',
+      0
+    );
 
-  // 登録されたユーザーを取得
-  const user = db.prepare(`
-    SELECT
-      id,
-      name,
-      email,
-      role,
-      approved,
-      created_at
-    FROM users
-    WHERE id = ?
-  `).get(result.lastInsertRowid);
+    matchingService.saveResearchFields(result.lastInsertRowid, researchFields);
 
-  return user;
+    return db.prepare(`
+      SELECT
+        id,
+        name,
+        email,
+        role,
+        approved,
+        created_at
+      FROM users
+      WHERE id = ?
+    `).get(result.lastInsertRowid);
+  });
+
+  return create();
 };
 
 

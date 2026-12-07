@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= group.name %> | SNAPSE</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="matching-page">
+  <main class="matching-container">
+    <p class="matching-home-link"><a href="/matching">マッチングへ戻る</a></p>
+    <section class="matching-panel matching-group-heading">
+      <h1><%= group.name %></h1>
+      <p>
+        メンバー：
+        <%= group.members.map(member => member.name).join('、') %>
+      </p>
+    </section>
+
+    <section class="matching-panel">
+      <h2>グループ掲示板</h2>
+      <form
+        action="/matching/groups/<%= group.id %>/posts"
+        method="post"
+        enctype="multipart/form-data"
+        class="matching-post-form"
+      >
+        <label for="groupPostBody">メッセージ</label>
+        <textarea
+          id="groupPostBody"
+          name="body"
+          rows="4"
+          maxlength="5000"
+          placeholder="探究の進捗や共有したい情報を書いてください。"
+        ></textarea>
+        <label for="groupPostFiles">ファイルを共有（任意）</label>
+        <input
+          id="groupPostFiles"
+          type="file"
+          name="attachments"
+          accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.png,.jpg,.jpeg"
+          multiple
+        >
+        <p class="matching-file-help">
+          PDF・Office・CSV・TXT・PNG・JPG、各10MBまで・最大5ファイル
+        </p>
+        <button class="matching-button" type="submit">投稿する</button>
+      </form>
+    </section>
+
+    <section class="matching-panel matching-post-list" aria-label="グループの投稿">
+      <% if (group.posts.length === 0) { %>
+        <p>まだ投稿はありません。最初の投稿をしてみましょう。</p>
+      <% } else { %>
+        <% group.posts.forEach(function(post) { %>
+          <article class="matching-post">
+            <header>
+              <strong><%= post.author_name %></strong>
+              <time><%= post.created_at %></time>
+            </header>
+            <% if (post.body) { %>
+              <p class="matching-post-body"><%= post.body %></p>
+            <% } %>
+            <% if (post.files.length > 0) { %>
+              <ul class="matching-file-list">
+                <% post.files.forEach(function(file) { %>
+                  <li>
+                    <a href="/matching/groups/<%= group.id %>/files/<%= file.id %>">
+                      <%= file.original_name %>
+                    </a>
+                    （<%= Math.ceil(file.size / 1024) %> KB）
+                  </li>
+                <% }); %>
+              </ul>
+            <% } %>
+          </article>
+        <% }); %>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,136 @@
+const matchingService = require('../services/matching.service');
+
+function renderMatchingPage(req, res, errorMessage) {
+  const userId = req.session.user.id;
+  const researchFields = matchingService.getResearchFields(userId);
+
+  res.render('matching/index', {
+    categories: matchingService.RESEARCH_CATEGORIES,
+    otherCategory: matchingService.OTHER_CATEGORY,
+    selectedCategories: researchFields.filter(field =>
+      matchingService.RESEARCH_CATEGORIES.includes(field)
+    ),
+    otherField: researchFields.find(field =>
+      !matchingService.RESEARCH_CATEGORIES.includes(field)
+    ) || '',
+    researchFields,
+    matches: matchingService.getMatches(userId),
+    groups: matchingService.getGroups(userId),
+    errorMessage
+  });
+}
+
+exports.index = (req, res) => {
+  try {
+    renderMatchingPage(req, res, req.query.error || '');
+  } catch (error) {
+    console.error('マッチング画面の表示エラー:', error);
+    res.status(500).send('マッチング画面を表示できませんでした');
+  }
+};
+
+exports.updateResearchFields = (req, res) => {
+  try {
+    const fields = matchingService.parseResearchFields(
+      req.body.researchFields,
+      req.body.researchOther
+    );
+    matchingService.saveResearchFields(req.session.user.id, fields);
+    res.redirect('/matching');
+  } catch (error) {
+    if (!(error instanceof matchingService.MatchingValidationError)) {
+      console.error('探究分野の保存エラー:', error);
+      return res.redirect(
+        '/matching?error=' +
+        encodeURIComponent('探究分野を保存できませんでした')
+      );
+    }
+    res.redirect(`/matching?error=${encodeURIComponent(error.message)}`);
+  }
+};
+
+exports.createGroup = (req, res) => {
+  try {
+    const groupId = matchingService.createGroup(
+      req.session.user.id,
+      req.body.name,
+      req.body.memberIds
+    );
+    res.redirect(`/matching/groups/${groupId}`);
+  } catch (error) {
+    if (!(error instanceof matchingService.MatchingValidationError)) {
+      console.error('グループ作成エラー:', error);
+      return res.redirect(
+        '/matching?error=' +
+        encodeURIComponent('グループを作成できませんでした')
+      );
+    }
+    res.redirect(`/matching?error=${encodeURIComponent(error.message)}`);
+  }
+};
+
+exports.group = (req, res) => {
+  try {
+    const group = matchingService.getGroup(
+      req.session.user.id,
+      req.params.groupId
+    );
+
+    if (!group) {
+      return res.status(404).send('グループが見つからないか、閲覧できません');
+    }
+
+    res.render('matching/group', { group });
+  } catch (error) {
+    console.error('グループ画面の表示エラー:', error);
+    res.status(500).send('グループを表示できませんでした');
+  }
+};
+
+exports.createPost = (req, res) => {
+  try {
+    const postId = matchingService.createPost(
+      req.session.user.id,
+      req.params.groupId,
+      req.body.body,
+      req.files
+    );
+
+    if (!postId) {
+      return res.status(404).send('グループが見つからないか、投稿できません');
+    }
+
+    res.redirect(`/matching/groups/${req.params.groupId}`);
+  } catch (error) {
+    console.error('グループ投稿エラー:', error);
+    if (error instanceof matchingService.MatchingValidationError) {
+      return res.status(400).type('text/plain').send(error.message);
+    }
+    res.status(500).send('投稿を保存できませんでした');
+  }
+};
+
+exports.groupFile = (req, res) => {
+  try {
+    const file = matchingService.getGroupFile(
+      req.session.user.id,
+      req.params.groupId,
+      req.params.fileId
+    );
+
+    if (!file) {
+      return res.status(404).send('ファイルが見つからないか、閲覧できません');
+    }
+
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.download(file.filePath, file.originalName, error => {
+      if (error && !res.headersSent) {
+        console.error('グループファイルの取得エラー:', error);
+        res.status(500).send('ファイルを取得できませんでした');
+      }
+    });
+  } catch (error) {
+    console.error('グループファイルの取得エラー:', error);
+    res.status(500).send('ファイルを取得できませんでした');
+  }
+};

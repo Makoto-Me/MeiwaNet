@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>探究マッチング | SNAPSE</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="matching-page">
+  <main class="matching-container">
+    <h1>探究マッチング</h1>
+    <p class="matching-intro">
+      探究分野が重なる仲間を見つけて、グループで情報を共有できます。
+    </p>
+
+    <% if (errorMessage) { %>
+      <p class="matching-error" role="alert"><%= errorMessage %></p>
+    <% } %>
+
+    <section class="matching-panel">
+      <h2>自分の探究分野</h2>
+      <p>分野を更新すると、共通分野のある生徒が候補に表示されます。</p>
+      <form action="/matching/research-fields" method="post">
+        <fieldset class="matching-fields-grid">
+          <legend class="visually-hidden">探究分野を複数選択</legend>
+          <% categories.forEach(function(field) { %>
+            <label class="matching-field-option">
+              <input
+                type="checkbox"
+                name="researchFields"
+                value="<%= field %>"
+                <%= selectedCategories.includes(field) ? 'checked' : '' %>
+              >
+              <span><%= field %></span>
+            </label>
+          <% }); %>
+          <label class="matching-field-option">
+            <input
+              type="checkbox"
+              name="researchFields"
+              value="<%= otherCategory %>"
+              <%= otherField ? 'checked' : '' %>
+            >
+            <span><%= otherCategory %></span>
+          </label>
+        </fieldset>
+        <label class="matching-other-label" for="matchingOtherField">
+          その他の分野
+        </label>
+        <input
+          id="matchingOtherField"
+          class="matching-other-input"
+          type="text"
+          name="researchOther"
+          maxlength="80"
+          value="<%= otherField %>"
+          placeholder="例：地域の伝統文化"
+        >
+        <button class="matching-button" type="submit">分野を保存</button>
+      </form>
+    </section>
+
+    <section class="matching-panel">
+      <h2>共通する分野の仲間</h2>
+      <% if (researchFields.length === 0) { %>
+        <p>探究分野を登録すると、マッチング候補が表示されます。</p>
+      <% } else if (matches.length === 0) { %>
+        <p>現在、共通する分野を登録している生徒はいません。</p>
+      <% } else { %>
+        <form action="/matching/groups" method="post">
+          <label class="matching-group-name-label" for="matchingGroupName">
+            グループ名
+          </label>
+          <input
+            id="matchingGroupName"
+            class="matching-group-name"
+            type="text"
+            name="name"
+            maxlength="100"
+            required
+            placeholder="例：地域の水環境を考える会"
+          >
+          <div class="matching-candidate-list">
+            <% matches.forEach(function(match) { %>
+              <label class="matching-candidate">
+                <input type="checkbox" name="memberIds" value="<%= match.id %>">
+                <span class="matching-candidate-name"><%= match.name %></span>
+                <span class="matching-candidate-fields">
+                  共通分野：<%= match.matchedFields.join('、') %>
+                </span>
+              </label>
+            <% }); %>
+          </div>
+          <button class="matching-button" type="submit">
+            選んだメンバーとグループを作成
+          </button>
+        </form>
+      <% } %>
+    </section>
+
+    <section class="matching-panel">
+      <h2>参加中のグループ</h2>
+      <% if (groups.length === 0) { %>
+        <p>まだ参加しているグループはありません。</p>
+      <% } else { %>
+        <ul class="matching-group-list">
+          <% groups.forEach(function(group) { %>
+            <li>
+              <a href="/matching/groups/<%= group.id %>"><%= group.name %></a>
+              <span><%= group.member_count %>人・投稿<%= group.post_count %>件</span>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+
+    <p class="matching-home-link"><a href="/">トップページへ戻る</a></p>
+  </main>
+</body>
+</html>

@@ -7,6 +7,7 @@ require('dotenv').config();
 const searchRoutes = require('./src/routes/search.routes');
 const userRoutes = require('./src/routes/user.routes');
 const paperRoutes = require('./src/routes/paper.routes');
+const matchingRoutes = require('./src/routes/matching.routes');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -137,6 +138,7 @@ function renderHome(res, randomPaper = null) {
 app.use('/', searchRoutes);
 app.use('/api/users', userRoutes);
 app.use('/papers', paperRoutes);
+app.use('/matching', matchingRoutes);
 
 // トップページ：新着論文を表示
 app.get('/', (req, res) => {

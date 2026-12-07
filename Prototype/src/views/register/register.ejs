@@ -9,6 +9,24 @@
 </head>
 
 <body class="register-page">
+  <%
+    const availableResearchCategories =
+      typeof researchCategories === 'undefined'
+        ? [
+            '自然科学',
+            '情報・工学',
+            '医療・福祉',
+            '環境・生物',
+            '社会・地域',
+            '教育・心理',
+            '歴史・文化',
+            '芸術・デザイン',
+            '経済・国際'
+          ]
+        : researchCategories;
+    const otherResearchCategory =
+      typeof otherCategory === 'undefined' ? 'その他' : otherCategory;
+  %>
 
   <main class="register-container">
 
@@ -42,6 +60,35 @@
             required
           >
         </div>
+
+        <fieldset class="register-field research-fields-field">
+          <legend>探究分野（複数選択可）</legend>
+          <p>1つ以上選択してください。その他は具体的な分野を入力します。</p>
+          <div class="research-fields-grid">
+            <% availableResearchCategories.forEach(function(field) { %>
+              <label class="research-field-option">
+                <input type="checkbox" name="researchFields" value="<%= field %>">
+                <span><%= field %></span>
+              </label>
+            <% }); %>
+            <label class="research-field-option">
+              <input
+                type="checkbox"
+                name="researchFields"
+                value="<%= otherResearchCategory %>"
+              >
+              <span><%= otherResearchCategory %></span>
+            </label>
+          </div>
+          <label for="researchOther">その他の分野</label>
+          <input
+            id="researchOther"
+            type="text"
+            name="researchOther"
+            maxlength="80"
+            placeholder="例：地域の伝統文化"
+          >
+        </fieldset>
 
         <div class="register-field">
           <label for="password">パスワード</label>

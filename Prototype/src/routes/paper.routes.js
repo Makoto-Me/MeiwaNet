@@ -4,6 +4,7 @@ const path = require('path');
 const router = express.Router();
 
 const paperController = require('../controllers/paper.controller');
+const requireStudent = require('../middleware/require-student');
 
 // 添付を許可するファイル形式
 const allowedExtensions = new Set([
@@ -33,19 +34,6 @@ const upload = multer({
     cb(null, true);
   }
 });
-
-// 生徒だけが利用できるチェック
-function requireStudent(req, res, next) {
-  if (!req.session || !req.session.user) {
-    return res.status(401).send('ログインしてください');
-  }
-
-  if (req.session.user.role !== 'student') {
-    return res.status(403).send('生徒専用のページです');
-  }
-
-  next();
-}
 
 // 先生だけが利用できるチェック
 function requireTeacher(req, res, next) {
