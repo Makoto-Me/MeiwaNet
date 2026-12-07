@@ -8,6 +8,7 @@ const searchRoutes = require('./src/routes/search.routes');
 const userRoutes = require('./src/routes/user.routes');
 const paperRoutes = require('./src/routes/paper.routes');
 const matchingRoutes = require('./src/routes/matching.routes');
+const matchingService = require('./src/services/matching.service');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,7 +44,6 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use('/', searchRoutes);
 app.use('/users', userRoutes);
 
 // 論文データ・添付ファイルはログイン済みの利用者だけに配信
@@ -61,6 +61,23 @@ app.use(
 // CSSや画面用画像など、通常の公開ファイル
 app.use(express.static(path.join(__dirname, 'public')));
 
+app.use((req, res, next) => {
+  const user = req.session.user;
+  if (!user || user.role !== 'student') {
+    res.locals.accountResearchFields = [];
+    return next();
+  }
+
+  try {
+    res.locals.accountResearchFields =
+      matchingService.getResearchFields(user.id);
+    next();
+  } catch (error) {
+    console.error('アカウント分野の取得エラー:', error);
+    res.status(500).send('アカウント情報を取得できませんでした');
+  }
+});
+
 app.get('/images/snapse-logo.png', (req, res, next) => {
   res.sendFile(path.join(__dirname, '..', 'Designer.png'), error => {
     if (error) {
@@ -73,10 +90,14 @@ app.get('/images/snapse-logo.png', (req, res, next) => {
 app.use((req, res, next) => {
   const publicPaths = [
     '/api/users/login',
-    '/api/users/register'
+    '/api/users/register',
+    '/search'
   ];
 
-  if (publicPaths.includes(req.path)) {
+  if (
+    publicPaths.includes(req.path) ||
+    (req.path === '/' && req.method === 'GET')
+  ) {
     return next();
   }
 
@@ -142,6 +163,13 @@ app.use('/matching', matchingRoutes);
 
 // トップページ：新着論文を表示
 app.get('/', (req, res) => {
+  if (!req.session.user) {
+    return res.render('register/register', {
+      researchCategories: matchingService.RESEARCH_CATEGORIES,
+      otherCategory: matchingService.OTHER_CATEGORY
+    });
+  }
+
   renderHome(res);
 });
 

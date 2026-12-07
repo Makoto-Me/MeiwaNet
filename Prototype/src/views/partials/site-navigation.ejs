@@ -1,0 +1,48 @@
+<div class="main-menu-links">
+  <% if (!currentUser) { %>
+    <a href="/api/users/register">生徒登録</a>
+    <a href="/api/users/login">ログイン</a>
+  <% } else if (currentUser.role === 'student') { %>
+    <a href="/papers/submit">論文提出</a>
+    <a href="/papers/my-papers">提出履歴</a>
+    <a href="/matching">マッチング</a>
+  <% } else if (currentUser.role === 'teacher') { %>
+    <a href="/api/users/teacher/applications">生徒のアカウント申請一覧</a>
+    <a href="/papers/applications">論文承認</a>
+  <% } else if (currentUser.role === 'admin') { %>
+    <a href="/api/users/admin/teachers">先生アカウント作成</a>
+  <% } %>
+</div>
+
+<% if (currentUser) { %>
+  <details class="account-menu">
+    <summary>アカウント</summary>
+    <div class="account-menu-panel">
+      <strong class="account-menu-name"><%= currentUser.name %></strong>
+      <span class="account-menu-email"><%= currentUser.email %></span>
+      <% if (currentUser.role === 'student') { %>
+        <h2>自分の探究分野</h2>
+        <% if (
+          typeof accountResearchFields !== 'undefined' &&
+          Array.isArray(accountResearchFields) &&
+          accountResearchFields.length > 0
+        ) { %>
+          <ul class="account-menu-fields">
+            <% accountResearchFields.forEach(function(field) { %>
+              <li><%= field %></li>
+            <% }); %>
+          </ul>
+        <% } else { %>
+          <p>探究分野はまだ登録されていません。</p>
+        <% } %>
+      <% } else { %>
+        <p class="account-menu-role">
+          <%= currentUser.role === 'teacher' ? '先生アカウント' : '管理者アカウント' %>
+        </p>
+      <% } %>
+      <form class="account-menu-logout-form" action="/api/users/logout" method="post">
+        <button type="submit">ログアウト</button>
+      </form>
+    </div>
+  </details>
+<% } %>

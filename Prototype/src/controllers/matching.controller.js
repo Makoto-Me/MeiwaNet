@@ -5,14 +5,6 @@ function renderMatchingPage(req, res, errorMessage) {
   const researchFields = matchingService.getResearchFields(userId);
 
   res.render('matching/index', {
-    categories: matchingService.RESEARCH_CATEGORIES,
-    otherCategory: matchingService.OTHER_CATEGORY,
-    selectedCategories: researchFields.filter(field =>
-      matchingService.RESEARCH_CATEGORIES.includes(field)
-    ),
-    otherField: researchFields.find(field =>
-      !matchingService.RESEARCH_CATEGORIES.includes(field)
-    ) || '',
     researchFields,
     matches: matchingService.getMatches(userId),
     groups: matchingService.getGroups(userId),
@@ -26,26 +18,6 @@ exports.index = (req, res) => {
   } catch (error) {
     console.error('マッチング画面の表示エラー:', error);
     res.status(500).send('マッチング画面を表示できませんでした');
-  }
-};
-
-exports.updateResearchFields = (req, res) => {
-  try {
-    const fields = matchingService.parseResearchFields(
-      req.body.researchFields,
-      req.body.researchOther
-    );
-    matchingService.saveResearchFields(req.session.user.id, fields);
-    res.redirect('/matching');
-  } catch (error) {
-    if (!(error instanceof matchingService.MatchingValidationError)) {
-      console.error('探究分野の保存エラー:', error);
-      return res.redirect(
-        '/matching?error=' +
-        encodeURIComponent('探究分野を保存できませんでした')
-      );
-    }
-    res.redirect(`/matching?error=${encodeURIComponent(error.message)}`);
   }
 };
 

@@ -15,24 +15,10 @@
 
   <div class="header">
     <nav class="main-menu">
-      <% if (!currentUser) { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/register">生徒登録</a>
-      <% } else if (currentUser.role === 'student') { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/register">生徒登録</a>
-        <a href="/papers/submit">論文提出</a>
-        <a href="/papers/my-papers">提出履歴</a>
-        <a href="/matching">マッチング</a>
-      <% } else if (currentUser.role === 'teacher') { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/teacher/applications">生徒のアカウント申請一覧</a>
-        <a href="/papers/applications">論文承認</a>
-      <% } else if (currentUser.role === 'admin') { %>
-        <a href="/api/users/login">ログイン</a>
-        <a href="/api/users/admin/teachers">先生アカウント作成</a>
-      <% } %>
-      <b>最終更新日：<script>document.write(document.lastModified);</script></b>
+      <%- include('../partials/site-navigation') %>
+      <span class="header-updated">
+        最終更新日：<script>document.write(document.lastModified);</script>
+      </span>
     </nav>
   </div>
 

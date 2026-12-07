@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SNAPSE | 探究論文ライブラリ</title>
+  <title>SYNAPSE | 探究サポート</title>
   <meta name="robots" content="noindex,nofollow"><!-- クローラー弾き -->
   <link rel="stylesheet" href="/css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -110,33 +110,10 @@
 
   <div class="header">
     <nav class="main-menu">
-      <% if (!currentUser) { %>
-    <!-- 未ログイン -->
-    <a href="/api/users/login">ログイン</a>
-    <a href="/api/users/register">生徒登録</a>
-
-  <% } else if (currentUser.role === 'student') { %>
-    <!-- 生徒 -->
-     <a href="/api/users/login">ログイン</a>
-    <a href="/api/users/register">生徒登録</a>
-    <a href="/papers/submit">論文提出</a>
-    <a href="/papers/my-papers">提出履歴</a>
-    <a href="/matching">マッチング</a>
-
-  <% } else if (currentUser.role === 'teacher') { %>
-    <!-- 先生 -->
-     <a href="/api/users/login">ログイン</a>
-    <a href="/api/users/teacher/applications">生徒のアカウント申請一覧</a>
-    <a href="/papers/applications">論文承認</a>
-
-  <% } else if (currentUser.role === 'admin') { %>
-    <!-- 管理者 -->
-     <a href="/api/users/login">ログイン</a>
-    <a href="/api/users/admin/teachers">先生アカウント作成</a>
-  <% } %>
-      <b>　<script>
+      <%- include('../partials/site-navigation') %>
+      <span class="header-updated"><script>
         document.writeln("最終更新日：" + document.lastModified);
-      </script></a>
+      </script></span>
     </nav>
   </div>
 

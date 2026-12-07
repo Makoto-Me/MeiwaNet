@@ -2332,27 +2332,12 @@ body.my-papers-page {
   }
 }
 
-.research-fields-field {
-  margin: 22px 0;
-  padding: 0;
-  border: 0;
-  text-align: left;
-}
-
-.research-fields-field legend,
 .matching-panel h2 {
   margin-bottom: 12px;
   color: var(--snapse-navy);
   font-weight: 700;
 }
 
-.research-fields-field > p {
-  margin: 0 0 12px;
-  color: var(--snapse-muted);
-  font-size: 0.9rem;
-}
-
-.research-fields-grid,
 .matching-fields-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
@@ -2362,7 +2347,6 @@ body.my-papers-page {
   border: 0;
 }
 
-.research-field-option,
 .matching-field-option,
 .matching-candidate {
   display: flex;
@@ -2371,13 +2355,6 @@ body.my-papers-page {
   color: var(--snapse-text);
 }
 
-.research-fields-field .research-field-option {
-  display: flex;
-  margin: 0;
-  font-weight: 500;
-}
-
-.research-field-option,
 .matching-field-option {
   padding: 9px 10px;
   border: 1px solid var(--snapse-border);
@@ -2385,7 +2362,6 @@ body.my-papers-page {
   background: #f7f9fc;
 }
 
-.research-field-option input,
 .matching-field-option input,
 .matching-candidate input {
   flex: 0 0 auto;
@@ -2605,5 +2581,213 @@ body.my-papers-page {
 @media (max-width: 480px) {
   .matching-panel {
     padding: 18px;
+  }
+}
+
+.register-research-fields {
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+}
+
+.register-research-fields legend {
+  margin-bottom: 8px;
+  color: #304d52;
+  font-weight: 700;
+}
+
+.register-research-fields > p {
+  margin: 0 0 12px;
+  color: var(--snapse-muted);
+  font-size: 0.9rem;
+}
+
+.register-login-link {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: 22px;
+  color: var(--snapse-muted);
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.register-login-link a {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid var(--snapse-border);
+  border-radius: 8px;
+  color: var(--snapse-blue-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.register-login-link a:hover {
+  background: #f0f7f2;
+}
+
+.register-login-link a:focus-visible,
+.account-menu > summary:focus-visible {
+  outline: 3px solid #78b8b0;
+  outline-offset: 3px;
+}
+
+.index-page .main-menu,
+.search-results-page .main-menu {
+  width: 100%;
+  justify-content: space-between;
+}
+
+.main-menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.index-page .main-menu-links a,
+.search-results-page .main-menu-links a {
+  background: transparent;
+}
+
+.index-page .main-menu-links a:hover,
+.search-results-page .main-menu-links a:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.header-updated {
+  margin-left: auto;
+  color: #ffffff;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.account-menu {
+  position: relative;
+  z-index: 20;
+  margin-left: 12px;
+}
+
+.account-menu > summary {
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 700;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.account-menu > summary::-webkit-details-marker {
+  display: none;
+}
+
+.account-menu > summary::after {
+  display: inline-block;
+  margin-left: 8px;
+  border: 4px solid transparent;
+  border-top-color: currentColor;
+  content: "";
+  transform: translateY(2px);
+}
+
+.account-menu[open] > summary::after {
+  transform: rotate(180deg) translateY(-2px);
+}
+
+.account-menu > summary:hover,
+.account-menu[open] > summary {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.account-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(320px, calc(100vw - 32px));
+  padding: 18px;
+  border: 1px solid var(--snapse-border);
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 30px rgba(23, 40, 73, 0.2);
+  box-sizing: border-box;
+  color: var(--snapse-text);
+}
+
+.account-menu-name,
+.account-menu-email {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.account-menu-name {
+  color: var(--snapse-navy);
+  font-size: 1.05rem;
+}
+
+.account-menu-email,
+.account-menu-role {
+  margin: 5px 0 14px;
+  color: var(--snapse-muted);
+  font-size: 0.9rem;
+}
+
+.account-menu-panel h2 {
+  margin: 14px 0 8px;
+  color: var(--snapse-navy);
+  font-size: 0.95rem;
+}
+
+.account-menu-fields {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.account-menu-logout-form {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--snapse-border);
+}
+
+.account-menu-logout-form button {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--snapse-border);
+  border-radius: 8px;
+  background: #f7f9fc;
+  color: var(--snapse-navy);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.account-menu-logout-form button:hover {
+  background: #eef3f8;
+}
+
+@media (max-width: 700px) {
+  .header-updated {
+    display: none;
+  }
+
+  .account-menu {
+    margin-left: auto;
+  }
+
+  .account-menu-panel {
+    right: -2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .register-login-link {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .account-menu > summary {
+    padding: 9px 10px;
   }
 }

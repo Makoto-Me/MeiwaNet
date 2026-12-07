@@ -34,6 +34,18 @@ router.get('/login', (req, res) => {
 });
 router.post('/login', userController.login);
 
+router.post('/logout', (req, res) => {
+  req.session.destroy(error => {
+    if (error) {
+      console.error('ログアウトエラー:', error);
+      return res.status(500).send('ログアウトできませんでした');
+    }
+
+    res.clearCookie('connect.sid');
+    res.redirect('/');
+  });
+});
+
 // 管理者専用：先生アカウント作成画面
 router.get('/admin/teachers', requireAdmin, (req, res) => {
   res.render('admin/teachers');
