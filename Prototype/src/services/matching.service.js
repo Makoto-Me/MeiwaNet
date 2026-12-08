@@ -127,25 +127,39 @@ function getResearchFields(userId) {
 }
 
 function getMatches(userId) {
+  const ownFields = new Set(
+    db.prepare(`
+      SELECT field_value
+      FROM user_research_fields
+      WHERE user_id = ?
+    `).all(userId).map(row => normalizeField(row.field_value))
+  );
+
+  if (ownFields.size === 0) {
+    return [];
+  }
+
   const rows = db.prepare(`
-    SELECT DISTINCT
+    SELECT
       users.id,
       users.name,
-      candidate_fields.field_value AS matched_field
+      candidate_fields.field_value AS candidate_field
     FROM users
     JOIN user_research_fields AS candidate_fields
       ON candidate_fields.user_id = users.id
-    JOIN user_research_fields AS own_fields
-      ON own_fields.user_id = ?
-      AND own_fields.normalized_value = candidate_fields.normalized_value
     WHERE users.id != ?
       AND users.role = 'student'
       AND users.approved = 1
     ORDER BY users.name, candidate_fields.field_value
-  `).all(userId, userId);
+  `).all(userId);
 
   const matches = new Map();
   for (const row of rows) {
+    const normalizedCandidate = normalizeField(row.candidate_field);
+    if (!ownFields.has(normalizedCandidate)) {
+      continue;
+    }
+
     if (!matches.has(row.id)) {
       matches.set(row.id, {
         id: row.id,
@@ -153,7 +167,10 @@ function getMatches(userId) {
         matchedFields: []
       });
     }
-    matches.get(row.id).matchedFields.push(row.matched_field);
+    const match = matches.get(row.id);
+    if (!match.matchedFields.includes(row.candidate_field)) {
+      match.matchedFields.push(row.candidate_field);
+    }
   }
 
   return [...matches.values()];
@@ -450,6 +467,81 @@ function getGroupFile(userId, groupId, fileId) {
   return { filePath, originalName: file.original_name };
 }
 
+function getStudentProfile(viewerId, studentId) {
+  const normalizedViewerId = Number(viewerId);
+  const normalizedStudentId = Number(studentId);
+  if (
+    !Number.isSafeInteger(normalizedViewerId) ||
+    normalizedViewerId <= 0 ||
+    !Number.isSafeInteger(normalizedStudentId) ||
+    normalizedStudentId <= 0
+  ) {
+    return null;
+  }
+
+  const viewerFields = db.prepare(`
+    SELECT normalized_value
+    FROM user_research_fields
+    WHERE user_id = ?
+  `).all(normalizedViewerId);
+  const studentFields = db.prepare(`
+    SELECT field_value, normalized_value
+    FROM user_research_fields
+    WHERE user_id = ?
+  `).all(normalizedStudentId);
+  const viewerFieldSet = new Set(
+    viewerFields.map(row => row.normalized_value)
+  );
+  const sharedFields = studentFields.filter(row =>
+    viewerFieldSet.has(row.normalized_value)
+  );
+
+  if (sharedFields.length === 0) {
+    return null;
+  }
+
+  const student = db.prepare(`
+    SELECT id, name
+    FROM users
+    WHERE id = ?
+      AND role = 'student'
+      AND approved = 1
+  `).get(normalizedStudentId);
+
+  if (!student) {
+    return null;
+  }
+
+  const paperDataPath = path.resolve(
+    __dirname,
+    '../../public/contentdata/paper.json'
+  );
+  let papers = [];
+
+  if (fs.existsSync(paperDataPath)) {
+    try {
+      const allPapers = JSON.parse(fs.readFileSync(paperDataPath, 'utf8'));
+      papers = allPapers.filter(paper =>
+        String(paper.submittedBy) === String(normalizedStudentId) &&
+        paper.approved === true
+      );
+      papers.sort((a, b) =>
+        String(b.approvedAt || b.year || '').localeCompare(
+          String(a.approvedAt || a.year || '')
+        )
+      );
+    } catch (error) {
+      throw new Error('提出論文の読み込みに失敗しました');
+    }
+  }
+
+  return {
+    ...student,
+    researchFields: getResearchFields(normalizedStudentId),
+    papers
+  };
+}
+
 module.exports = {
   MatchingValidationError,
   RESEARCH_CATEGORIES,
@@ -462,5 +554,6 @@ module.exports = {
   createGroup,
   getGroup,
   createPost,
-  getGroupFile
+  getGroupFile,
+  getStudentProfile
 };

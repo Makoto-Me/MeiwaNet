@@ -82,6 +82,24 @@ exports.createPost = (req, res) => {
   }
 };
 
+exports.studentProfile = (req, res) => {
+  try {
+    const profile = matchingService.getStudentProfile(
+      req.session.user.id,
+      req.params.studentId
+    );
+
+    if (!profile) {
+      return res.status(404).send('生徒アカウントが見つかりません');
+    }
+
+    res.render('author/profile', { profile });
+  } catch (error) {
+    console.error('生徒プロフィールの表示エラー:', error);
+    res.status(500).send('プロフィールを表示できませんでした');
+  }
+};
+
 exports.groupFile = (req, res) => {
   try {
     const file = matchingService.getGroupFile(

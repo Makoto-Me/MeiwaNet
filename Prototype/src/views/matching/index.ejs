@@ -44,13 +44,16 @@
           >
           <div class="matching-candidate-list">
             <% matches.forEach(function(match) { %>
-              <label class="matching-candidate">
+              <div class="matching-candidate">
                 <input type="checkbox" name="memberIds" value="<%= match.id %>">
-                <span class="matching-candidate-name"><%= match.name %></span>
+                <a
+                  class="matching-candidate-name"
+                  href="/matching/students/<%= match.id %>"
+                ><%= match.name %></a>
                 <span class="matching-candidate-fields">
                   共通分野：<%= match.matchedFields.join('、') %>
                 </span>
-              </label>
+              </div>
             <% }); %>
           </div>
           <button class="matching-button" type="submit">

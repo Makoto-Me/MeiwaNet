@@ -46,6 +46,11 @@ function handlePostFiles(req, res, next) {
 router.get('/', requireStudent, matchingController.index);
 router.post('/groups', requireStudent, matchingController.createGroup);
 router.get(
+  '/students/:studentId',
+  requireStudent,
+  matchingController.studentProfile
+);
+router.get(
   '/groups/:groupId',
   requireStudent,
   matchingController.group

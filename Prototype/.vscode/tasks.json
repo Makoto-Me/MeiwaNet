@@ -1,0 +1,50 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Create test teacher account",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const crypto=require('crypto'),bcrypt=require('bcrypt'),Database=require('better-sqlite3');const db=new Database('database.sqlite');const name='テスト先生',email='teacher@example.invalid',password=crypto.randomBytes(24).toString('hex');(async()=>{const exists=db.prepare('SELECT id FROM users WHERE email=?').get(email);if(exists){console.log(JSON.stringify({exists:true,id:exists.id,email,password:null}));db.close();return;}const hash=await bcrypt.hash(password,12);const r=db.prepare(\"INSERT INTO users (name,email,password_hash,role,approved) VALUES (?, ?, ?, 'teacher', 1)\").run(name,email,hash);console.log(JSON.stringify({exists:false,id:Number(r.lastInsertRowid),name,email,password,role:'teacher',approved:1}));db.close();})().catch(e=>{console.error(e);process.exit(1);});"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify and save teacher account",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs'),crypto=require('crypto'),bcrypt=require('bcrypt'),Database=require('better-sqlite3');const db=new Database('database.sqlite');const email='teacher@example.invalid';const existing=db.prepare('SELECT id,name,email,role,approved FROM users WHERE email=?').get(email);(async()=>{let account=existing;if(!existing){const password=crypto.randomBytes(24).toString('hex');const hash=await bcrypt.hash(password,12);const r=db.prepare(\"INSERT INTO users (name,email,password_hash,role,approved) VALUES (?, ?, ?, 'teacher', 1)\").run('テスト先生',email,hash);account={id:Number(r.lastInsertRowid),name:'テスト先生',email,role:'teacher',approved:1,password};}else{account={...account,password:null};}fs.writeFileSync('C:/Users/明附中生徒2111/.copilot/session-state/7883c971-8120-443c-bcbc-2f68f56c51ab/files/teacher-account.json',JSON.stringify(account,null,2));db.close();})().catch(e=>{console.error(e);process.exit(1);});"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run SNAPSE verification server",
+			"type": "shell",
+			"command": "cmd.exe",
+			"args": [
+				"/d",
+				"/c",
+				"set PORT=3001&& node app.js"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		},
+		{
+			"label": "Run SNAPSE server on 3001",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"process.env.PORT='3001'; require('./app.js')"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}

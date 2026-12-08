@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= profile.name %> | SNAPSE</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="matching-page">
+  <main class="matching-container">
+    <p class="matching-home-link"><a href="/matching">マッチングへ戻る</a></p>
+
+    <section class="profile-header">
+      <h1><%= profile.name %></h1>
+      <p class="profile-subtitle">探究マッチングの仲間</p>
+      <% if (profile.researchFields.length === 0) { %>
+        <p>探究分野は登録されていません。</p>
+      <% } else { %>
+        <ul class="profile-field-list">
+          <% profile.researchFields.forEach(function(field) { %>
+            <li><%= field %></li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+
+    <section class="profile-timeline" aria-label="過去にアップロードした論文">
+      <% if (profile.papers.length === 0) { %>
+        <article class="profile-empty-card">
+          公開中の論文はありません。
+        </article>
+      <% } else { %>
+        <% profile.papers.forEach(function(paper) { %>
+          <article class="profile-paper-card">
+            <header>
+              <strong><%= profile.name %></strong>
+              <span><%= paper.approvedAt ? new Date(paper.approvedAt).toLocaleDateString('ja-JP') : (paper.year || '') %></span>
+            </header>
+            <h3>
+              <a href="/papers/<%= encodeURIComponent(paper.id) %>">
+                <%= paper.title %>
+              </a>
+            </h3>
+            <p>
+              <%= paper.journal || '掲載元未登録' %>
+              （<%= paper.year || '不明' %>年）
+            </p>
+            <p><%= paper.abstract || '概要は登録されていません。' %></p>
+          </article>
+        <% }); %>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

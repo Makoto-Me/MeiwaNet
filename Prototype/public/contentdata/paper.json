@@ -89,7 +89,10 @@
       }
     ],
     "approved": false,
-    "submittedBy": 1
+    "submittedBy": 1,
+    "status": "rejected",
+    "rejectionReason": "sine",
+    "rejectedAt": "2026-12-08T02:22:39.576Z"
   },
   {
     "id": "7",
