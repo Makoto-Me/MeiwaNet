@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %> | SNAPSE</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 </head>
 <body class="search-results-page">
+    <%- include('../partials/page-navigation') %>
     <div class="aiueo site-brand">
       <h1 class="site-brand-logo">
         <%- include('../partials/snapse-logo') %>
@@ -63,8 +65,6 @@
         <% }); %>
       <% } %>
     </section>
-
-    <a class="search-results-home" href="/">トップページへ戻る</a>
   </main>
 </body>
 </html>

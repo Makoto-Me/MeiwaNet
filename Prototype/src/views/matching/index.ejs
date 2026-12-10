@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>探究マッチング | SNAPSE</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 </head>
 <body class="matching-page">
+  <%- include('../partials/page-navigation') %>
   <main class="matching-container">
     <h1>探究マッチング</h1>
     <p class="matching-intro">
@@ -29,7 +31,7 @@
     <section class="matching-panel">
       <h2>共通する分野の仲間</h2>
       <% if (researchFields.length === 0) { %>
-        <p>アカウント登録時に探究分野を設定すると、マッチング候補が表示されます。</p>
+        <p>アカウント新規登録時に探究分野を設定すると、マッチング候補が表示されます。</p>
       <% } else if (matches.length === 0) { %>
         <p>現在、共通する分野を登録している生徒はいません。</p>
       <% } else { %>
@@ -108,8 +110,6 @@
         </ul>
       <% } %>
     </section>
-
-    <p class="matching-home-link"><a href="/">トップページへ戻る</a></p>
   </main>
 </body>
 </html>

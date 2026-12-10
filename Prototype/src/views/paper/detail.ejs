@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= paper.title %> | SNAPSE</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 </head>
 <body class="paper-detail-page">
+  <%- include('../partials/page-navigation') %>
   <main class="paper-detail-container">
-    <a class="paper-detail-back" href="/">新着論文へ戻る</a>
-
     <article class="paper-detail">
       <h1><%= paper.title %></h1>
 

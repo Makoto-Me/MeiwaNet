@@ -4,59 +4,71 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>生徒アカウント申請一覧</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    body, button, input, select, textarea {
-      font-family: "Noto Sans JP", sans-serif;
-      font-weight: 500;
-    }
-  </style>
+  <title>生徒アカウント申請一覧 | SNAPSE</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 </head>
-<body>
-  <h1>生徒アカウント申請一覧</h1>
+<body class="approval-page student-applications-page">
+  <%- include('../partials/page-navigation') %>
 
-  <p>承認待ちの生徒を確認できます。</p>
+  <main class="approval-container student-applications-container">
+    <header class="approval-header">
+      <h1>生徒アカウント申請一覧</h1>
+      <p>申請内容を確認して、生徒アカウントを承認してください。</p>
+    </header>
 
-  <% if (students.length === 0) { %>
-    <p>現在、承認待ちの生徒はいません。</p>
-  <% } else { %>
-    <table border="1" cellpadding="8">
-      <thead>
-        <tr>
-          <th>名前</th>
-          <th>生徒番号</th>
-          <th>申請日時</th>
-          <th>操作</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% students.forEach(student => { %>
-          <tr>
-            <td><%= student.name %></td>
-            <td><%= student.student_number || '未登録' %></td>
-            <td><%= student.created_at %></td>
-            <td>
-              <button
-                type="button"
-                data-id="<%= student.id %>"
-                data-name="<%= student.name %>"
-                class="approve-button">
-                承認する
-              </button>
-            </td>
-          </tr>
-        <% }) %>
-      </tbody>
-    </table>
-  <% } %>
+    <p class="approval-count">
+      承認待ち：<strong id="pendingStudentCount"><%= students.length %></strong> 件
+    </p>
 
-  <p id="message" role="status"></p>
+    <div class="student-application-list">
+      <% students.forEach(student => { %>
+        <article class="student-application-card">
+          <div class="student-application-info">
+            <div class="student-application-heading">
+              <h2><%= student.name %></h2>
+              <span class="approval-label">承認待ち</span>
+            </div>
+            <dl class="student-application-details">
+              <div>
+                <dt>生徒番号</dt>
+                <dd><%= student.student_number || '未登録' %></dd>
+              </div>
+              <div>
+                <dt>申請日時</dt>
+                <dd><%= student.created_at %></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="student-application-action">
+            <button
+              type="button"
+              data-id="<%= student.id %>"
+              data-name="<%= student.name %>"
+              class="approval-button approve-button">
+              承認する
+            </button>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+
+    <section
+      class="approval-empty"
+      id="emptyApplications"
+      <% if (students.length > 0) { %>hidden<% } %>
+    >
+      <h2>現在、承認待ちの生徒はいません。</h2>
+      <p>新しい申請が届くと、ここに表示されます。</p>
+    </section>
+
+    <p class="student-application-message" id="message" role="status" aria-live="polite"></p>
+  </main>
 
   <script>
     const message = document.getElementById('message');
+    const emptyApplications = document.getElementById('emptyApplications');
+    const pendingStudentCount = document.getElementById('pendingStudentCount');
 
     document.querySelectorAll('.approve-button').forEach(button => {
       button.addEventListener('click', async () => {
@@ -82,16 +94,15 @@
             throw new Error(result.message || '承認に失敗しました');
           }
 
-          button.closest('tr').remove();
+          button.closest('.student-application-card').remove();
+          const remainingStudents = document.querySelectorAll(
+            '.student-application-card'
+          ).length;
+          pendingStudentCount.textContent = remainingStudents;
           message.textContent = result.message;
 
-          if (!document.querySelector('tbody tr')) {
-            const table = document.querySelector('table');
-            if (table) table.remove();
-
-            const emptyMessage = document.createElement('p');
-            emptyMessage.textContent = '現在、承認待ちの生徒はいません。';
-            message.after(emptyMessage);
+          if (remainingStudents === 0) {
+            emptyApplications.hidden = false;
           }
         } catch (error) {
           message.textContent = error.message;
@@ -101,9 +112,4 @@
     });
   </script>
 </body>
-
-<div class="back-to-home">
-  <a href="/">🏠 タイトル画面へ戻る</a>
-</div>
-
 </html>

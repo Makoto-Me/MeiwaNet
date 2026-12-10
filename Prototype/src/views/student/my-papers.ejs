@@ -6,6 +6,7 @@
   <title>自分の提出履歴 | SNAPSE</title>
 
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 
   <style>
     .my-papers-container {
@@ -93,6 +94,7 @@
 </head>
 
 <body class="my-papers-page">
+  <%- include('../partials/page-navigation') %>
 
   <main class="my-papers-container">
 
@@ -184,10 +186,6 @@
       <% }); %>
 
     <% } %>
-
-    <div class="my-papers-home">
-      <a href="/">🏠 トップページへ戻る</a>
-    </div>
 
   </main>
 
