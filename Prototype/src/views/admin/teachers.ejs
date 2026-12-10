@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/page-navigation.css">
   <style>
     body, button, input, select, textarea {
       font-family: "Noto Sans JP", sans-serif;
@@ -16,6 +17,7 @@
   </style>
 </head>
 <body>
+  <%- include('../partials/page-navigation') %>
   <h1>先生アカウント作成</h1>
 
   <form id="teacherForm">
@@ -73,9 +75,4 @@
     });
   </script>
 </body>
-
-<div class="back-to-home">
-  <a href="/">🏠 タイトル画面へ戻る</a>
-</div>
-
 </html>

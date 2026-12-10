@@ -8,26 +8,32 @@ const matchingService = require('./matching.service');
 exports.createUser = async (userData) => {
 
   const name = String(userData.name || '').trim();
-  const email = String(userData.email || '').trim().toLowerCase();
+  const studentNumber = String(userData.studentNumber || '')
+    .trim()
+    .toUpperCase();
   const password = userData.password;
   const researchFields = matchingService.parseResearchFields(
     userData.researchFields,
     userData.researchOther
   );
 
-  if (!name || !email || !password) {
-    throw new Error('名前、メールアドレス、パスワードを入力してください');
+  if (!name || !studentNumber || !password) {
+    throw new Error('名前、生徒番号、パスワードを入力してください');
   }
 
-  // メールアドレスの重複チェック
+  if (!/^J\d{4}$/.test(studentNumber)) {
+    throw new Error('生徒番号は J と4桁の数字で入力してください（例：J2111）');
+  }
+
+  // 生徒番号の重複チェック
   const exists = db.prepare(`
     SELECT id
     FROM users
-    WHERE email = ?
-  `).get(email);
+    WHERE student_number = ?
+  `).get(studentNumber);
 
   if (exists) {
-    throw new Error('このメールアドレスはすでに登録されています');
+    throw new Error('この生徒番号はすでに登録されています');
   }
 
   // パスワードをハッシュ化
@@ -38,14 +44,16 @@ exports.createUser = async (userData) => {
       INSERT INTO users (
         name,
         email,
+        student_number,
         password_hash,
         role,
         approved
       )
-      VALUES (?, ?, ?, ?, ?)
+      VALUES (?, ?, ?, ?, ?, ?)
     `).run(
       name,
-      email,
+      `${studentNumber.toLowerCase()}@students.local`,
+      studentNumber,
       passwordHash,
       'student',
       0
@@ -58,6 +66,7 @@ exports.createUser = async (userData) => {
         id,
         name,
         email,
+        student_number,
         role,
         approved,
         created_at
@@ -74,17 +83,23 @@ exports.createUser = async (userData) => {
 
  // メールアドレスとパスワードでログイン
 exports.loginUser = async (email, password) => {
-  const normalizedEmail = email.trim().toLowerCase();
+  const submittedIdentifier = String(email || '').normalize('NFKC').trim();
+  const identifier = submittedIdentifier.toUpperCase();
+  const normalizedEmail = submittedIdentifier.toLowerCase();
 
   const user = db.prepare(`
-    SELECT id, name, email, password_hash, role, approved
+    SELECT id, name, email, student_number, password_hash, role, approved
     FROM users
-    WHERE email = ?
-  `).get(normalizedEmail);
+    WHERE (
+      role = 'student' AND student_number = ?
+    ) OR (
+      role != 'student' AND email = ?
+    )
+  `).get(identifier, normalizedEmail);
 
   // メールアドレスまたはパスワードが違う
   if (!user || !(await bcrypt.compare(password, user.password_hash))) {
-    throw new Error('メールアドレスまたはパスワードが違います');
+    throw new Error('生徒番号・メールアドレスまたはパスワードが違います');
   }
 
   // 未承認の生徒はログインできない
@@ -149,7 +164,7 @@ exports.createTeacher = async (teacherData) => {
  */
 exports.getPendingStudents = () => {
   return db.prepare(`
-    SELECT id, name, email, created_at
+    SELECT id, name, email, student_number, created_at
     FROM users
     WHERE role = 'student'
       AND approved = 0

@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= group.name %> | SNAPSE</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 </head>
 <body class="matching-page">
+  <%- include('../partials/page-navigation') %>
   <main class="matching-container">
-    <p class="matching-home-link"><a href="/matching">マッチングへ戻る</a></p>
     <section class="matching-panel matching-group-heading">
       <h1><%= group.name %></h1>
       <p>

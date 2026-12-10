@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>探究マッチング | SNAPSE</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 </head>
 <body class="matching-page">
+  <%- include('../partials/page-navigation') %>
   <main class="matching-container">
     <h1>探究マッチング</h1>
     <p class="matching-intro">
@@ -17,6 +19,10 @@
       「選んだメンバーとグループを作成」を押すと作成されます。
       作成後はグループ画面で投稿やファイル共有ができます。
     </p>
+    <p class="matching-intro">
+      既存のグループにも参加できます。参加できるグループは生徒に公開され、
+      参加後は過去の投稿やファイルを見たり、新しく投稿したりできます。
+    </p>
 
     <% if (errorMessage) { %>
       <p class="matching-error" role="alert"><%= errorMessage %></p>
@@ -25,7 +31,7 @@
     <section class="matching-panel">
       <h2>共通する分野の仲間</h2>
       <% if (researchFields.length === 0) { %>
-        <p>アカウント登録時に探究分野を設定すると、マッチング候補が表示されます。</p>
+        <p>アカウント新規登録時に探究分野を設定すると、マッチング候補が表示されます。</p>
       <% } else if (matches.length === 0) { %>
         <p>現在、共通する分野を登録している生徒はいません。</p>
       <% } else { %>
@@ -64,6 +70,32 @@
     </section>
 
     <section class="matching-panel">
+      <h2>参加できるグループ</h2>
+      <% if (joinableGroups.length === 0) { %>
+        <p>現在参加できるグループはありません。</p>
+      <% } else { %>
+        <ul class="matching-group-list">
+          <% joinableGroups.forEach(function(group) { %>
+            <li class="matching-discoverable-group">
+              <div>
+                <strong><%= group.name %></strong>
+                <span>
+                  作成者：<%= group.creator_name %>・
+                  <%= group.member_count %>人・投稿<%= group.post_count %>件
+                </span>
+              </div>
+              <form action="/matching/groups/<%= group.id %>/join" method="post">
+                <button class="matching-button" type="submit">
+                  参加してグループを開く
+                </button>
+              </form>
+            </li>
+          <% }); %>
+        </ul>
+      <% } %>
+    </section>
+
+    <section class="matching-panel">
       <h2>参加中のグループ</h2>
       <% if (groups.length === 0) { %>
         <p>まだ参加しているグループはありません。</p>
@@ -78,8 +110,6 @@
         </ul>
       <% } %>
     </section>
-
-    <p class="matching-home-link"><a href="/">トップページへ戻る</a></p>
   </main>
 </body>
 </html>

@@ -5,22 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %> | SNAPSE</title>
   <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/page-navigation.css">
 </head>
 <body class="search-results-page">
+    <%- include('../partials/page-navigation') %>
     <div class="aiueo site-brand">
       <h1 class="site-brand-logo">
         <%- include('../partials/snapse-logo') %>
       </h1>
     </div>
-
-  <div class="header">
-    <nav class="main-menu">
-      <%- include('../partials/site-navigation') %>
-      <span class="header-updated">
-        最終更新日：<script>document.write(document.lastModified);</script>
-      </span>
-    </nav>
-  </div>
 
   <main class="search-results-container">
     <form action="/search" method="get" class="search-form">
@@ -72,8 +65,6 @@
         <% }); %>
       <% } %>
     </section>
-
-    <a class="search-results-home" href="/">トップページへ戻る</a>
   </main>
 </body>
 </html>

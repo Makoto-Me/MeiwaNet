@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>アカウント登録 | SNAPSE</title>
+  <title>アカウント新規登録 | SNAPSE</title>
 
   <link rel="stylesheet" href="/css/style.css">
 </head>
@@ -32,10 +32,8 @@
 
     <div class="register-card">
       <%- include('../partials/snapse-logo') %>
-      <h1>アカウント登録</h1>
-      <p class="register-description">
-        SNAPSE 探究論文ライブラリへようこそ
-      </p>
+      <h1>アカウント新規登録</h1>
+  
 
       <form action="/api/users/register" method="POST" class="register-form">
 
@@ -51,12 +49,15 @@
         </div>
 
         <div class="register-field">
-          <label for="email">メールアドレス</label>
+          <label for="studentNumber">生徒番号</label>
           <input
-            id="email"
-            type="email"
-            name="email"
-            placeholder="メールアドレスを入力"
+            id="studentNumber"
+            type="text"
+            name="studentNumber"
+            pattern="J[0-9]{4}"
+            maxlength="5"
+            placeholder="例：J2111"
+            oninput="this.value=this.value.toUpperCase().replace(/[^J0-9]/g,'').slice(0,5)"
             required
           >
         </div>
@@ -95,7 +96,7 @@
         </fieldset>
         <p id="registerValidation" class="matching-error" role="alert" hidden></p>
 
-        <div class="register-field">
+        <div class="register-field register-password-field">
           <label for="password">パスワード</label>
           <input
             id="password"
