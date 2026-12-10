@@ -18,13 +18,17 @@
 
       <form action="/api/users/login" method="POST" class="login-form">
 
+        <% if (typeof errorMessage !== 'undefined' && errorMessage) { %>
+          <p class="matching-error" role="alert"><%= errorMessage %></p>
+        <% } %>
+
         <div class="login-field">
-          <label for="email">メールアドレス</label>
+          <label for="loginIdentifier">生徒番号 / メールアドレス</label>
           <input
-            id="email"
-            type="email"
-            name="email"
-            placeholder="メールアドレスを入力"
+            id="loginIdentifier"
+            type="text"
+            name="loginIdentifier"
+            placeholder="生徒：J2111 ／先生・管理者：メールアドレス"
             required
           >
         </div>
@@ -52,10 +56,7 @@
 
     </div>
 
-    <p class="login-footer">
-      探究との出会いを、ここから。
-    </p>
-
+    
   </main>
 
 </body>

@@ -45,6 +45,149 @@
 			],
 			"isBackground": true,
 			"problemMatcher": []
+		},
+		{
+			"label": "Check matching controller syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/controllers/matching.controller.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check matching service syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/services/matching.service.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check SNAPSE JavaScript syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"app.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify uploader profile lookup",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const service=require('./src/services/matching.service');const profile=service.getStudentProfile(1,1);console.log(profile?JSON.stringify({name:profile.name,researchFields:profile.researchFields,paperCount:profile.papers.length}):'not found');"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check database syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"database.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check student number app syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/services/user.service.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check login syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/services/user.service.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check login controller syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/controllers/user.controller.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check user service syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/services/user.service.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check user login controller syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/controllers/user.controller.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check matching routes syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/routes/matching.routes.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify join controller syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/controllers/matching.controller.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Verify join route syntax",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"--check",
+				"src/routes/matching.routes.js"
+			],
+			"isBackground": false,
+			"problemMatcher": []
 		}
 	]
 }

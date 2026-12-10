@@ -27,7 +27,7 @@
       <thead>
         <tr>
           <th>名前</th>
-          <th>メールアドレス</th>
+          <th>生徒番号</th>
           <th>申請日時</th>
           <th>操作</th>
         </tr>
@@ -36,7 +36,7 @@
         <% students.forEach(student => { %>
           <tr>
             <td><%= student.name %></td>
-            <td><%= student.email %></td>
+            <td><%= student.student_number || '未登録' %></td>
             <td><%= student.created_at %></td>
             <td>
               <button

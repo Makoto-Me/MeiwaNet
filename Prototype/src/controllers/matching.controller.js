@@ -8,6 +8,7 @@ function renderMatchingPage(req, res, errorMessage) {
     researchFields,
     matches: matchingService.getMatches(userId),
     groups: matchingService.getGroups(userId),
+    joinableGroups: matchingService.getJoinableGroups(userId),
     errorMessage
   });
 }
@@ -35,6 +36,25 @@ exports.createGroup = (req, res) => {
       return res.redirect(
         '/matching?error=' +
         encodeURIComponent('グループを作成できませんでした')
+      );
+    }
+    res.redirect(`/matching?error=${encodeURIComponent(error.message)}`);
+  }
+};
+
+exports.joinGroup = (req, res) => {
+  try {
+    matchingService.joinGroup(
+      req.session.user.id,
+      req.params.groupId
+    );
+    res.redirect(`/matching/groups/${req.params.groupId}`);
+  } catch (error) {
+    if (!(error instanceof matchingService.MatchingValidationError)) {
+      console.error('グループ参加エラー:', error);
+      return res.redirect(
+        '/matching?error=' +
+        encodeURIComponent('グループに参加できませんでした')
       );
     }
     res.redirect(`/matching?error=${encodeURIComponent(error.message)}`);

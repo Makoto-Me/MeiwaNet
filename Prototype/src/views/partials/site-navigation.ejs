@@ -19,7 +19,13 @@
     <summary>アカウント</summary>
     <div class="account-menu-panel">
       <strong class="account-menu-name"><%= currentUser.name %></strong>
-      <span class="account-menu-email"><%= currentUser.email %></span>
+      <% if (currentUser.role === 'student') { %>
+        <span class="account-menu-email">
+          生徒番号：<%= currentUser.studentNumber || '未登録' %>
+        </span>
+      <% } else { %>
+        <span class="account-menu-email"><%= currentUser.email %></span>
+      <% } %>
       <% if (currentUser.role === 'student') { %>
         <h2>自分の探究分野</h2>
         <% if (

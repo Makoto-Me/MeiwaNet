@@ -197,6 +197,77 @@ function getGroups(userId) {
   `).all(userId);
 }
 
+function getJoinableGroups(userId) {
+  return db.prepare(`
+    SELECT
+      groups.id,
+      groups.name,
+      groups.created_at,
+      creator.name AS creator_name,
+      COUNT(DISTINCT members.user_id) AS member_count,
+      COUNT(DISTINCT posts.id) AS post_count
+    FROM research_groups AS groups
+    JOIN users AS creator
+      ON creator.id = groups.created_by
+    LEFT JOIN research_group_members AS members
+      ON members.group_id = groups.id
+    LEFT JOIN research_group_posts AS posts
+      ON posts.group_id = groups.id
+    WHERE NOT EXISTS (
+      SELECT 1
+      FROM research_group_members AS own_membership
+      WHERE own_membership.group_id = groups.id
+        AND own_membership.user_id = ?
+    )
+    GROUP BY groups.id
+    ORDER BY groups.created_at DESC, groups.id DESC
+  `).all(userId);
+}
+
+function joinGroup(userId, groupId) {
+  const normalizedUserId = Number(userId);
+  const normalizedGroupId = Number(groupId);
+  if (
+    !Number.isSafeInteger(normalizedUserId) ||
+    normalizedUserId <= 0 ||
+    !Number.isSafeInteger(normalizedGroupId) ||
+    normalizedGroupId <= 0
+  ) {
+    throw new MatchingValidationError('グループが見つかりません');
+  }
+
+  const join = db.transaction(() => {
+    const student = db.prepare(`
+      SELECT id
+      FROM users
+      WHERE id = ?
+        AND role = 'student'
+        AND approved = 1
+    `).get(normalizedUserId);
+    if (!student) {
+      throw new MatchingValidationError(
+        '承認済みの生徒アカウントでログインしてください'
+      );
+    }
+
+    const group = db.prepare(`
+      SELECT id
+      FROM research_groups
+      WHERE id = ?
+    `).get(normalizedGroupId);
+    if (!group) {
+      throw new MatchingValidationError('グループが見つかりません');
+    }
+
+    db.prepare(`
+      INSERT OR IGNORE INTO research_group_members (group_id, user_id)
+      VALUES (?, ?)
+    `).run(normalizedGroupId, normalizedUserId);
+  });
+
+  join();
+}
+
 function parseMemberIds(memberIds, ownerId) {
   const submitted = Array.isArray(memberIds)
     ? memberIds
@@ -479,27 +550,6 @@ function getStudentProfile(viewerId, studentId) {
     return null;
   }
 
-  const viewerFields = db.prepare(`
-    SELECT normalized_value
-    FROM user_research_fields
-    WHERE user_id = ?
-  `).all(normalizedViewerId);
-  const studentFields = db.prepare(`
-    SELECT field_value, normalized_value
-    FROM user_research_fields
-    WHERE user_id = ?
-  `).all(normalizedStudentId);
-  const viewerFieldSet = new Set(
-    viewerFields.map(row => row.normalized_value)
-  );
-  const sharedFields = studentFields.filter(row =>
-    viewerFieldSet.has(row.normalized_value)
-  );
-
-  if (sharedFields.length === 0) {
-    return null;
-  }
-
   const student = db.prepare(`
     SELECT id, name
     FROM users
@@ -551,6 +601,8 @@ module.exports = {
   getResearchFields,
   getMatches,
   getGroups,
+  getJoinableGroups,
+  joinGroup,
   createGroup,
   getGroup,
   createPost,

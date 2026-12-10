@@ -15,6 +15,18 @@
 
       <dl class="paper-detail-meta">
         <div>
+          <dt>アップロードした人</dt>
+          <dd>
+            <% if (submitter) { %>
+              <a class="paper-detail-submitter" href="/matching/students/<%= submitter.id %>">
+                <%= submitter.name %>
+              </a>
+            <% } else { %>
+              登録情報なし
+            <% } %>
+          </dd>
+        </div>
+        <div>
           <dt>掲載元</dt>
           <dd><%= paper.journal || '未登録' %></dd>
         </div>

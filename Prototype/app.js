@@ -9,6 +9,7 @@ const userRoutes = require('./src/routes/user.routes');
 const paperRoutes = require('./src/routes/paper.routes');
 const matchingRoutes = require('./src/routes/matching.routes');
 const matchingService = require('./src/services/matching.service');
+const db = require('./database');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -201,6 +202,17 @@ app.get('/papers/:id', (req, res) => {
       return res.status(404).send('公開された論文が見つかりません');
     }
 
+    let submitter = null;
+    if (paper.submittedBy != null) {
+      submitter = db.prepare(`
+        SELECT id, name
+        FROM users
+        WHERE id = ?
+          AND role = 'student'
+          AND approved = 1
+      `).get(Number(paper.submittedBy));
+    }
+
     const contentRoot = path.resolve(path.dirname(paperDataPath));
     const paperDirectory = path.resolve(contentRoot, String(paper.id));
 
@@ -226,7 +238,7 @@ app.get('/papers/:id', (req, res) => {
         }))
       : [];
 
-    res.render('paper/detail', { paper, files });
+    res.render('paper/detail', { paper, files, submitter });
   } catch (error) {
     console.error('論文詳細の表示エラー:', error);
     res.status(500).send('論文詳細の表示に失敗しました');

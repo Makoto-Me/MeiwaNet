@@ -22,6 +22,18 @@ db.exec(`
   )
 `);
 
+const userColumns = db.prepare('PRAGMA table_info(users)').all();
+if (!userColumns.some(column => column.name === 'student_number')) {
+  db.exec(`
+    ALTER TABLE users ADD COLUMN student_number TEXT;
+  `);
+}
+db.exec(`
+  CREATE UNIQUE INDEX IF NOT EXISTS idx_users_student_number
+    ON users(student_number)
+    WHERE student_number IS NOT NULL;
+`);
+
 db.exec(`
   CREATE TABLE IF NOT EXISTS user_research_fields (
     user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
